@@ -1,0 +1,2138 @@
+<title>MBA Platform · Feasibility Studies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a course "digest" published in issues. Navy masthead with a formula ticker, sticky section bar, then one readable column per section. Each lecture is an Issue; flashcards, quiz and formulas accumulate across issues. */
+:root{color-scheme:only light}
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#14213d; --muted:#5a6680; --line:#e1e5ee; --soft:#eef2f9;
+  --mast:#0e2347; --mast-2:#173264; --on-mast:#f1f4fa; --on-mast-muted:#b1bfd6;
+  --accent:#2f5bd3; --accent-soft:#e8eefc; --on-accent:#ffffff;
+  --brass:#9a6f12; --brass-soft:#fff6e3; --gold:#d9a93f; --crimson:#b3202d; --crimson-soft:#f8e1e3;
+  --good:#24784a; --good-soft:#e1f2e7; --bad:#b03e2b; --bad-soft:#f8e3de;
+  --f-brand:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#08101f; --surface:#0f1a30; --ink:#e6ebf4; --muted:#97a5bd; --line:#22304b; --soft:#142240;
+  --mast:#0b1a36; --mast-2:#142a52; --on-mast:#f1f4fa; --on-mast-muted:#a4b4cf;
+  --accent:#86a9e8; --accent-soft:#18284a; --on-accent:#081631;
+  --brass:#e2b95c; --brass-soft:#352a10; --gold:#e2b95c; --crimson:#e5737c; --crimson-soft:#3a1519;
+  --good:#5ec589; --good-soft:#123222; --bad:#ea816b; --bad-soft:#371b15; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+p{margin:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.15}
+.ar{font-family:var(--f-ar);direction:rtl;text-align:right;line-height:1.9}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* Masthead */
+.mast{background:var(--mast);color:var(--on-mast);overflow:hidden;border-top:4px solid var(--gold)}
+.mast + .bar{box-shadow:inset 0 3px 0 var(--crimson)}
+.mast .wrap{padding-block:30px 26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.brand{display:flex;flex-direction:column;gap:14px;min-width:0}
+.brandrow{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;flex:0 0 auto}
+.kicker{color:var(--on-mast-muted)}
+.brand h1{font-family:var(--f-brand);font-stretch:118%;font-weight:800;font-size:clamp(34px,6.4vw,58px);letter-spacing:-.015em;line-height:1}
+.brand h1 em{font-style:normal;color:var(--gold)}
+.brand .tag{color:var(--on-mast-muted);max-width:56ch}
+.byline{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--on-mast-muted)}
+.byline b{color:var(--on-mast);font-weight:600}
+.latest{background:var(--mast-2);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.latest .label{color:var(--gold)}
+.latest h2{font-family:var(--f-brand);font-stretch:100%;font-weight:700;font-size:22px}
+.latest ul{margin:0;padding-left:18px;color:var(--on-mast-muted);font-size:14px;display:flex;flex-direction:column;gap:2px}
+.latest button{align-self:flex-start}
+.ticker{border-top:1px solid rgba(211,166,60,.35);background:var(--mast);overflow:hidden;white-space:nowrap}
+.ticker .run{display:inline-flex;gap:40px;padding-block:10px;animation:tick 60s linear infinite;font-family:var(--f-mono);font-size:13px;color:var(--on-mast-muted)}
+.ticker .run span b{color:var(--on-mast);font-weight:500;margin-right:8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Section bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar button{font:600 15px var(--f-brand);font-stretch:100%;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:13px 14px 11px;cursor:pointer;white-space:nowrap}
+.bar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main .wrap{padding-block:30px 56px}
+.panel{display:flex;flex-direction:column;gap:40px}
+.block{display:flex;flex-direction:column;gap:14px}
+.block>h2{font-family:var(--f-brand);font-stretch:100%;font-weight:700;font-size:26px}
+.block>.label{color:var(--accent)}
+.lead{max-width:68ch}
+.note{font-size:14px;color:var(--muted)}
+
+/* Buttons */
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;font:500 15px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.brass{background:var(--gold);border-color:var(--gold);color:#0e2347}
+.btn.good{border-color:var(--good);color:var(--good)}
+.btn[disabled]{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* Overview */
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.issue{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.issue .no{font-family:var(--f-brand);font-stretch:118%;font-weight:800;font-size:40px;line-height:1;color:var(--accent)}
+.issue h3{font-family:var(--f-brand);font-stretch:100%;font-size:19px;font-weight:700}
+.issue .counts{display:flex;gap:14px;font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+.issue.soon{background:transparent;border-style:dashed}
+.issue.soon .no{color:var(--line)}
+.issue .go{margin-top:auto;align-self:flex-start}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pillar{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pillar .label{color:var(--muted)}
+.pillar b{font-family:var(--f-brand);font-stretch:100%;font-size:17px;line-height:1.25}
+.pillar.now{border-color:var(--accent);background:var(--accent-soft)}
+.pillar.now .label{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-family:var(--f-brand);font-stretch:110%;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border-top:3px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.step b{font-family:var(--f-brand);font-stretch:100%;font-size:18px}
+.curator{background:var(--mast);color:var(--on-mast);border-radius:12px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.curator .avatar{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px var(--mast),0 0 0 5px var(--gold);background:var(--gold);color:var(--mast);display:grid;place-items:center;font:800 23px var(--f-brand)}
+.curator h3{font-family:var(--f-brand);font-stretch:105%;font-size:22px;font-weight:700}
+.curator .role{color:var(--gold);font-size:14px;font-family:var(--f-mono)}
+.curator p{color:var(--on-mast-muted)}
+.curator .ar{color:var(--on-mast)}
+.curator .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* Issue articles */
+.issuebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.ihead{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.ihead .label{color:var(--accent)}
+.ihead h2{font-family:var(--f-brand);font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,40px)}
+article{display:flex;flex-direction:column;gap:40px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane h3{font-family:var(--f-brand);font-stretch:100%;font-size:19px;font-weight:700}
+.formula{font-family:var(--f-mono);font-size:14px;background:var(--soft);border-radius:6px;padding:9px 11px;overflow-x:auto;white-space:nowrap}
+.ar.callout{border-right:3px solid var(--gold);padding-right:14px;max-width:none}
+
+/* CFO tree */
+.tree{display:flex;flex-direction:column;align-items:center}
+.root{background:var(--mast);color:var(--on-mast);border-radius:8px;padding:12px 26px;text-align:center}
+.root b{font-family:var(--f-brand);font-stretch:118%;font-size:24px;font-weight:800;display:block}
+.root span{font-size:13px;color:var(--on-mast-muted)}
+.stem{width:2px;height:22px;background:var(--line)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;padding-top:18px;border-top:2px solid var(--line)}
+.branch{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.branch::before{content:"";position:absolute;top:-19px;left:50%;width:2px;height:18px;background:var(--line)}
+.branch h3{font-family:var(--f-brand);font-stretch:100%;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.branch .num{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.st{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.st.done{color:var(--accent)}
+.flag{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--crimson);background:var(--crimson-soft);padding:1px 7px;border-radius:3px}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.flow .col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.flow h3{font-family:var(--f-brand);font-stretch:100%;font-size:17px;margin-bottom:8px}
+.flow ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px;font-size:15px}
+.firm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.firm .box{background:var(--mast);color:var(--on-mast);border-radius:8px;padding:10px 14px;font:700 15px var(--f-brand)}
+.arrow{font-size:20px;color:var(--accent)}
+
+/* Tables */
+.scroll{overflow-x:auto}
+.mini{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.mini th,.mini td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mini th:first-child,.mini td:first-child{text-align:left}
+.mini td:first-child{white-space:normal}
+.mini th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.neg{color:var(--bad)} .pos{color:var(--good)}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmp th{font-family:var(--f-brand);font-stretch:100%;font-size:15px}
+.cmp td:first-child{color:var(--muted);font-size:13px;width:22%}
+
+/* Capital budgeting */
+.cb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cb .m{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cb .fam{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb .m.dcf .fam{color:var(--accent)}
+.cb .m b{font:800 28px var(--f-brand);font-stretch:112%}
+.stmt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stmt3 .s{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stmt3 .s:nth-child(2){border-top-color:var(--gold)}
+.stmt3 .s:nth-child(3){border-top-color:var(--crimson)}
+.stmt3 .s b{font-family:var(--f-brand);font-size:17px}
+.stmt3 .s .sd{font-size:14px;color:var(--muted)}
+.eq{font-family:var(--f-brand);font-stretch:105%;font-weight:800;font-size:clamp(22px,4.5vw,30px);text-align:center;padding:14px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.ratios5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ratios5 .r{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ratios5 .r .n{font:800 22px var(--f-brand);color:var(--gold)}
+.ratios5 .r b{font-family:var(--f-brand);font-size:15px;line-height:1.2}
+.ratios5 .r span{font-size:13px;color:var(--muted)}
+.h-ar{display:block;font-family:var(--f-ar);font-size:.62em;font-weight:600;color:var(--brass);direction:rtl;text-align:right;margin-top:6px;line-height:1.5}
+.fc .front-ar{text-align:center;font-family:var(--f-ar);color:var(--brass);font-size:18px;font-weight:600;direction:rtl}
+.fc .back-ar{font-family:var(--f-ar);color:var(--brass);font-size:16px;font-weight:600;direction:rtl;text-align:right}
+.fcard .far{font-family:var(--f-ar);color:var(--brass);font-size:14px;font-weight:600;direction:rtl;text-align:right}
+.ask{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px var(--f-body);border-radius:7px;padding:9px 14px;background:transparent;color:var(--on-mast);border:1px solid var(--gold)}
+.ask:hover{background:rgba(211,166,60,.15)}
+.ask-fab{position:fixed;z-index:20;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--mast);color:var(--on-mast);border:2px solid var(--gold);border-radius:999px;padding:10px 16px;font:600 15px var(--f-ar);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ask-fab:focus-visible,.ask:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.askcard{background:var(--mast);color:var(--on-mast);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.askcard h3{font-family:var(--f-brand);font-size:20px}
+.askcard .ar{color:var(--on-mast)}
+.askcard .note{color:var(--on-mast-muted)}
+.askcard a{align-self:flex-start}
+.cb .full{font-weight:600;font-size:14px;color:var(--ink);line-height:1.3}
+.fc .front-full{text-align:center;color:var(--muted);font-size:17px;margin:4px 0 auto;min-height:1em}
+.drivers{width:100%;border-collapse:collapse;font-size:14.5px}
+.drivers th,.drivers td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.drivers th{font-family:var(--f-brand);font-stretch:100%;font-size:14px;color:var(--muted);font-weight:600}
+.drivers td:first-child{font-weight:600}
+.cb .rule{font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
+
+/* Flashcards */
+.deckbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.progress{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.meter{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:360px;display:flex;flex-direction:column;cursor:pointer;position:relative;overflow:hidden}
+.fc::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--mast) 0 70%,var(--gold) 70% 92%,var(--crimson) 92%)}
+.fc .side{padding:26px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.fc .tg{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.fc .front-term{font:800 clamp(32px,6vw,48px) var(--f-brand);font-stretch:112%;margin:auto 0 0;text-align:center}
+.fc .hint{text-align:center;color:var(--muted);font-size:13px}
+.fc .back-term{font:700 21px var(--f-brand)}
+.fc .en{max-width:70ch}
+.fc .ar{border-top:1px solid var(--line);padding-top:12px}
+.fc.known{border-color:var(--good)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.spacer{flex:1}
+
+/* Quiz */
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.score b{font:800 26px var(--f-brand);font-stretch:110%}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.q .qn{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.q .qs{font-size:16.5px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font:400 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt[disabled]{cursor:default}
+.opt .why{font-size:14px;color:var(--muted)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.opt.right .lbl{color:var(--good)} .opt.wrong .lbl{color:var(--bad)}
+.explain{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.explain .steps{font-family:var(--f-mono);font-size:14px;background:var(--soft);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre}
+
+/* Formulas */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fcard .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fcard h3{font-family:var(--f-brand);font-stretch:100%;font-size:17px;font-weight:700}
+.fcard .iss{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.fcard .rule{font-size:14px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:22px 84px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+footer b{color:var(--ink);font-family:var(--f-brand);font-stretch:112%}
+
+@media (max-width:820px){
+  .mast .wrap{grid-template-columns:minmax(0,1fr);align-items:start}
+  .issues,.steps3,.stats{grid-template-columns:minmax(0,1fr)}
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branches{grid-template-columns:minmax(0,1fr);border-top:0;padding-top:0;padding-left:16px;border-left:2px solid var(--line)}
+  .branch::before{top:50%;left:-17px;width:16px;height:2px}
+  .stem{height:14px}
+  .flow,.two,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .firm{flex-direction:row}
+  .arrow{transform:rotate(90deg)}
+  .cb{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stmt3{grid-template-columns:minmax(0,1fr)}
+  .ratios5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .curator{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.ticker .run{animation:none}*{transition:none!important}}
+
+/* ===== Light study theme (Lecture 05 redesign) ===== */
+:root{--hero:#f3f6fd; --hero-2:#fff8ea; --shadow:0 1px 2px rgba(20,33,61,.05),0 4px 14px rgba(20,33,61,.06)}
+.mast{background:linear-gradient(135deg,var(--hero) 0%,#ffffff 55%,var(--hero-2) 100%);color:var(--ink);border-top:4px solid var(--gold)}
+:root[data-theme="dark"] .mast{background:var(--mast);color:var(--on-mast)}
+.mast + .bar{box-shadow:none}
+.mast .kicker{color:var(--muted)}
+.brand h1{color:var(--mast)} .brand h1 em{color:#c8921c}
+.brand .tag{color:var(--muted)} .brand .tag b{color:var(--ink)!important}
+.byline{color:var(--muted)} .byline b{color:var(--ink)}
+.mark rect[fill="var(--on-mast)"]{fill:var(--mast)}
+.latest{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px}
+.latest .label{color:var(--accent)} .latest h2{color:var(--ink)} .latest ul{color:var(--muted)}
+.ask{color:var(--mast);border-color:var(--gold);background:var(--surface)}
+.ask:hover{background:var(--brass-soft)}
+.ticker{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticker .run{color:var(--muted)} .ticker:hover .run,.ticker:active .run{animation-play-state:paused} .ticker .run span b{color:var(--accent)}
+:root[data-theme="dark"] .mast .kicker,:root[data-theme="dark"] .brand .tag,:root[data-theme="dark"] .byline{color:var(--on-mast-muted)}
+:root[data-theme="dark"] .brand h1,:root[data-theme="dark"] .byline b,:root[data-theme="dark"] .brand .tag b{color:var(--on-mast)!important}
+.bar{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px)}
+:root[data-theme="dark"] .bar{background:var(--surface)}
+.bar button{border-radius:0}
+.bar button[aria-selected="true"]{color:var(--accent)}
+.issue,.pane,.stat,.pillar,.branch,.fcard,.q,.score,.fc,.cb .m,.stmt3 .s,.ratios5 .r,.flow .col{border-radius:14px;box-shadow:var(--shadow);border-color:var(--line)}
+.issue .no{color:var(--accent)}
+.btn{border-radius:10px}
+.btn.brass{color:#14213d}
+.ar.callout{background:var(--brass-soft);border-right:4px solid var(--gold);border-radius:12px;padding:12px 16px}
+.formula{background:var(--accent-soft);color:var(--mast);border-radius:8px;white-space:normal;overflow-wrap:anywhere}
+:root[data-theme="dark"] .formula{color:var(--ink)}
+.eq{border-radius:14px}
+.askcard{background:linear-gradient(135deg,#eaf0ff,#f5f8ff);color:var(--ink);border:1px solid #d6e0fb;box-shadow:var(--shadow)}
+.askcard .label{color:var(--accent)!important}
+.askcard .ar{color:var(--ink)} .askcard .note{color:var(--muted)}
+.curator{background:linear-gradient(135deg,#fff8ea,#ffffff);color:var(--ink);border:1px solid #f1e2bd;box-shadow:var(--shadow)}
+.curator p{color:var(--muted)} .curator .ar{color:var(--ink)} .curator .role{color:var(--brass)}
+.curator .avatar{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold);color:var(--mast)}
+:root[data-theme="dark"] .askcard,:root[data-theme="dark"] .curator{background:var(--surface);border-color:var(--line)}
+.ask-fab{background:var(--accent);border-color:#fff;color:#fff;box-shadow:0 8px 24px rgba(47,91,211,.35)}
+.root{background:var(--accent);color:#fff} .root span{color:#e8eefc}
+.firm .box{background:var(--accent);color:#fff}
+.fc::after{background:linear-gradient(90deg,var(--accent) 0 70%,var(--gold) 70% 92%,var(--crimson) 92%)}
+.seg button{border-radius:999px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.themebtn{margin-left:auto;align-self:center;font:500 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.themebtn:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--surface)}
+.a6h{margin:22px 0 4px}
+.a6s{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.a6s.ok{border-color:var(--good);background:var(--good-soft)}
+.a6q{margin-bottom:8px}.a6q span{color:var(--brass);font-weight:600}
+.a6row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.a6in,.lab input[type=range]{font:500 16px var(--f-body)}
+.a6in{width:110px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.a6fb{font-weight:600}.a6fb.ok{color:var(--good)}.a6fb.no{color:var(--bad)}
+.a6hint{margin:8px 0 0;color:var(--muted)}
+.a6sol{margin-top:10px}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin:12px 0}
+.lab label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.lab output{font-weight:700;color:var(--ink);font-family:var(--f-mono,monospace)}
+.lab input[type=range]{width:100%;accent-color:var(--accent)}
+.labout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.labout div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:4px;min-width:0}
+.labout span{font-size:13px;color:var(--muted)}.labout b{font-size:20px}
+.courses{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.courses a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.courses a[aria-current="page"]{color:var(--mast);background:var(--gold);border-color:var(--gold)}
+.courses .new{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--crimson);color:#fff;border-radius:999px;padding:1px 7px}
+.flag{background:var(--crimson-soft);border-left:4px solid var(--crimson);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brandrow">
+        <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="10" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <rect x="10" y="24" width="5" height="10" rx="1" fill="var(--on-mast)"/>
+          <rect x="19.5" y="18" width="5" height="16" rx="1" fill="var(--on-mast)"/>
+          <rect x="29" y="11" width="5" height="23" rx="1" fill="var(--gold)"/>
+          <circle cx="12.5" cy="19" r="2" fill="var(--crimson)"/><circle cx="22" cy="13" r="2" fill="var(--crimson)"/>
+          <path d="M12.5 19 L22 13 L31.5 7" stroke="var(--gold)" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span class="label kicker">Executive MBA · AI study companion · Arab Academy course</span>
+      </div>
+      <h1>MBA <em>Platform</em></h1>
+      <nav class="courses" aria-label="Courses"><a href="./">Finance for Non-Financial Managers</a><a href="feasibility.html" aria-current="page">Feasibility Studies <span class="new">New</span></a></nav>
+      <p class="tag">Now running: <b style="color:var(--on-mast);font-weight:600">Feasibility Studies and Project Appraisal</b>, issued lecture by lecture with a structured summary, flashcards, a scenario quiz and a growing formula sheet.</p>
+      <div class="byline"><span>Built by <b>Mohamed Elsayed</b>, AI Instructor</span><span>Course lecturer: Dr. Khaled Abdel Ellah</span></div>
+    </div>
+    <aside class="latest" aria-label="Latest lecture">
+      <span class="label">Latest · Lecture 04</span>
+      <h2>Elasticity <span class="h-ar" lang="ar">المرونة</span></h2>
+      <ul><li>Price elasticity of demand with the midpoint method</li><li>Elastic, inelastic or unit: what the number means</li><li>Why elasticity decides whether a price rise adds revenue</li></ul>
+      <button class="btn brass" data-open-issue="4">Read lecture 04</button>
+      <button class="btn" data-open-issue="3">Lecture 03 · Markets, Demand &amp; Supply</button>
+    </aside>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="run" id="ticker"></div></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav role="tablist" aria-label="Digest sections">
+      <button role="tab" id="t-home" aria-controls="home" aria-selected="true">Overview</button>
+      <button role="tab" id="t-issues" aria-controls="issues" aria-selected="false">Lectures</button>
+      <button role="tab" id="t-cards" aria-controls="cards" aria-selected="false">Flashcards</button>
+      <button role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false">Quiz</button>
+      <button role="tab" id="t-formulas" aria-controls="formulas" aria-selected="false">Formula Sheet</button>
+      <button class="themebtn" type="button" id="themebtn" role="presentation" aria-label="Switch light or dark mode">🌙 Night</button>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<!-- OVERVIEW -->
+<section class="panel" id="home" role="tabpanel" aria-labelledby="t-home">
+  <div class="block">
+    <span class="label">Lectures so far</span>
+    <h2>One page per lecture, one bank for the project</h2>
+    <p class="lead">Each lecture has its own page. Every flashcard, question and formula also joins the course-wide bank, so the whole course is in one place when you write your project.</p>
+    <div class="issues" id="issue-cards"></div>
+  </div>
+
+  <div class="askcard">
+    <span class="label" style="color:var(--gold)">The course project · at a glance</span>
+    <h3>A full feasibility study for a real type of business, by groups of three</h3>
+    <div class="two">
+      <div class="pane">
+        <p><b>Grade out of 100:</b> project report 75 (written in English, submitted on time) + group presentation 25.</p>
+        <p><b>Groups:</b> three students at most, final split set by Dr. Khaled.</p>
+        <p><b>Capital:</b> no more than <b>EGP 50 million</b>.</p>
+        <p><b>Presentations:</b> the last two weeks of the course, about 20 to 25 minutes per group plus questions.</p>
+      </div>
+      <div class="pane">
+        <p class="ar">اختار مشروع موجود فعلًا في السوق، زي مدرسة أو مصنع نسيج أو بطاريات عربيات، عشان تقدر تجيب الداتا بتاعته. وطبّق كل محاضرة على مشروعك أول بأول، لأن آخر أسبوعين هيجروا. وأي حد يغيب يوم البرزنتيشن بيخسر الـ 25 درجة. والدكتور قالها صريحة: لو المشروع معمول بالذكاء الاصطناعي، درجته صفر. المنصة دي بتساعدك تفهم، لكن المشروع لازم يبقى شغلك إنت.</p>
+      </div>
+    </div>
+    <button class="btn brass" type="button" data-open-issue="1">Read the full project rules</button>
+  </div>
+
+  <div class="block">
+    <span class="label">How to study with it</span>
+    <div class="steps3">
+      <div class="step"><b>Read the lecture</b><p>The lecture in a clear structure, with the class examples worked through.</p><p class="ar">اقرا المحاضرة بعدها بيوم، والأفكار لسه طازة.</p></div>
+      <div class="step"><b>Drill the flashcards</b><p>Terms and formulas in English, with the intuition in Arabic.</p><p class="ar">خمس دقايق في المواصلات أو بين الحالات تكفي.</p></div>
+      <div class="step"><b>Apply in the quiz</b><p>Scenario questions with worked solutions and why each option is wrong.</p><p class="ar">وبعدها اسأل نفسك: الكلام ده يتطبق إزاي على مشروع جروبي؟</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="label">Your progress on this device</span>
+    <div class="stats">
+      <div class="stat"><b id="s-known">0</b><span>flashcards marked as known</span></div>
+      <div class="stat"><b id="s-best">–</b><span>best score on the full quiz</span></div>
+      <div class="stat"><b id="s-issues">4</b><span>lectures published</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="label">Course structure</span>
+    <h2>From economic background to a full feasibility study</h2>
+    <div class="pillars">
+      <div class="pillar"><span class="label">Part 1 · covered</span><b>What a Feasibility Study Is</b></div>
+      <div class="pillar now"><span class="label">Part 2 · in progress</span><b>Economic Background &amp; the Market Study</b></div>
+      <div class="pillar"><span class="label">Part 3</span><b>The Technical Study</b></div>
+      <div class="pillar"><span class="label">Part 4</span><b>The Financial Study &amp; Presentations</b></div>
+    </div>
+    <p class="note">The order of Parts 3 and 4 follows the three core studies named in Lecture 02; it will be updated as the course moves on.</p>
+  </div>
+
+  <div class="curator">
+    <div class="avatar" aria-hidden="true">ME</div>
+    <div class="col">
+      <span class="role">Founder · AI Instructor</span>
+      <h3>Mohamed Elsayed</h3>
+      <p>Engineer in ready-mix concrete operations, Executive MBA student, and certified AI Ambassador (Ministry of Communications &amp; IT). I build these lecture pages with AI tools and check them against the slides and the lecture itself, to show how AI can turn a lecture into structured, testable study material within a day.</p>
+      <p class="ar">الهدف إن كل زميل في الدفعة، مهندس أو دكتور أو إداري، يلاقي المادة متقسمة بلغة يفهمها، ويراجع في دقايق من الموبايل. ولو لقيت أي غلطة أو عندك اقتراح، ابعتهولي على الجروب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LECTURES -->
+<section class="panel" id="issues" role="tabpanel" aria-labelledby="t-issues" hidden>
+  <div class="issuebar">
+    <div class="seg" id="issue-seg" role="group" aria-label="Choose lecture">
+      <button aria-pressed="false" data-issue="1">Lecture 01 · Kickoff &amp; Project</button>
+      <button aria-pressed="false" data-issue="2">Lecture 02 · Feasibility Study</button>
+      <button aria-pressed="false" data-issue="3">Lecture 03 · Demand &amp; Supply</button>
+      <button aria-pressed="true" data-issue="4">Lecture 04 · Elasticity</button>
+    </div>
+  </div>
+
+  <!-- Lecture 01 -->
+  <article data-issue-body="1" hidden>
+    <div class="ihead">
+      <span class="label">Lecture 01 · 18 Dec 2026 · Course kickoff</span>
+      <h2>How the course and the project work <span class="h-ar" lang="ar">نظام المادة والمشروع</span></h2>
+      <p class="lead">The first lecture set the rules of the game. The whole course is built around one group project: a feasibility study of a real type of business, written in English and defended in a presentation.</p>
+      <p class="ar callout">المادة دي مش امتحان آخر الترم. المادة دي مشروع بتبنيه حتة حتة مع كل محاضرة. فاللي هيكسب هو اللي هيختار فكرة كويسة بدري، ويجيب الداتا بتاعتها بدري، ويطبّق كل محاضرة عليها أول بأول.</p>
+    </div>
+
+    <div class="block">
+      <h2>1. The grade: 100 marks <span class="h-ar" lang="ar">توزيع الدرجة</span></h2>
+      <div class="stmt3">
+        <div class="s"><b>Project report · 75</b><span lang="ar">المشروع المكتوب</span><span class="sd">A written feasibility study in English, submitted on time.</span></div>
+        <div class="s"><b>Presentation · 25</b><span lang="ar">العرض</span><span class="sd">Every group presents its project, with a PowerPoint deck.</span></div>
+        <div class="s"><b>Individual grades</b><span lang="ar">درجة فردية</span><span class="sd">Members of one group can end up with different marks.</span></div>
+      </div>
+      <div class="two">
+        <div class="pane">
+          <h3>What decides your own mark</h3>
+          <p><b>Answers in the presentation:</b> Dr. Khaled can ask any member about any part of the project, so everyone must know how every number was reached.</p>
+          <p><b>Attendance:</b> the online system records who attended each lecture automatically.</p>
+          <p><b>Missing the presentation</b> for any reason means losing its 25 marks.</p>
+        </div>
+        <div class="pane">
+          <h3>The AI rule</h3>
+          <p>A project written by AI gets <b>zero</b>. The point is to do the work yourself so you learn from it.</p>
+          <p class="note">Use study tools, this one included, to understand the material; the analysis and the writing must be your group's own.</p>
+        </div>
+      </div>
+      <p class="ar callout">زي العملية الجراحية بالظبط: الفريق كله في أوضة العمليات، لكن لما الاستشاري يسأل أي حد فيهم "إيه اللي حصل في الخطوة دي؟" لازم يعرف يرد. عشان كده متقسموش المشروع كل واحد ياخد جزء وينسى الباقي. وخلّي يوم البرزنتيشن فاضي من دلوقتي، لأن الغياب فيه معناه 25 درجة ضاعت.</p>
+    </div>
+
+    <div class="block">
+      <h2>2. Groups and the project idea <span class="h-ar" lang="ar">المجموعات وفكرة المشروع</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>Groups</h3>
+          <p>Dr. Khaled sets the final groups. In Lecture 02 he fixed the size at <b>three students at most</b>, which gives about nine groups.</p>
+          <p class="note">In Lecture 01 he spoke of about seven groups for 28 students; the Lecture 02 rule (three per group) replaces that.</p>
+        </div>
+        <div class="pane">
+          <h3>Choosing the project</h3>
+          <p>Pick a type of business that <b>already exists</b>, so you can collect real data from the industry or from companies already in it: a school, a textile factory, car tyres, car batteries.</p>
+          <p>Starting capital: <b>no more than EGP 50 million</b> (announced in Lecture 02).</p>
+          <p>Do not change the idea halfway; it will not work.</p>
+        </div>
+      </div>
+      <p class="ar callout">السؤال اللي تسأله لنفسك قبل ما تختار: "هقدر أجيب أرقام عن المشروع ده؟" لو فكرتك جديدة لدرجة إن مفيش حد عملها قبل كده، مش هتلاقي أسعار ولا حجم سوق ولا تكاليف تقارن بيها. وعشان كده مشروع زي عيادة أسنان أو معمل تحاليل أو مدرسة أسهل بكتير من فكرة مبتكرة مالهاش أي داتا.</p>
+    </div>
+
+    <div class="block">
+      <h2>3. The timeline <span class="h-ar" lang="ar">الجدول الزمني</span></h2>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>When</th><th>What</th></tr></thead>
+        <tbody>
+          <tr><td>After Lecture 02</td><td>Each group agrees on its project idea (Dr. Khaled asked for it by the following Friday).</td></tr>
+          <tr><td>Every lecture</td><td>Apply what was covered to your own project, as a group.</td></tr>
+          <tr><td>Last two weeks</td><td>Group presentations, about 20 to 25 minutes each plus questions; this can take two lectures.</td></tr>
+          <tr><td>Deadline</td><td>Fixed: Dr. Khaled said he cannot extend it.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ar callout">الترم بيجري. وفجأة هتلاقي نفسك في آخر أسبوعين ومطلوب منك دراسة سوقية وفنية ومالية كاملة. لكن لو كل محاضرة طبّقتها على مشروعك في نفس الأسبوع، هتوصل للآخر والمشروع شبه خلصان.</p>
+    </div>
+  </article>
+
+  <!-- Lecture 02 -->
+  <article data-issue-body="2" hidden>
+    <div class="ihead">
+      <span class="label">Lecture 02 · 21 Dec 2026 · Part One</span>
+      <h2>What a feasibility study is <span class="h-ar" lang="ar">يعني إيه دراسة جدوى</span></h2>
+      <p class="lead">A feasibility study answers one question: is this project feasible, should I do it or not? At its core it is a <b>cost-benefit analysis</b>: what I will pay, against what I will get back.</p>
+      <p class="ar callout">إنت بتعمل دراسات جدوى كل يوم من غير ما تاخد بالك: أصلّح الجهاز القديم ولا أشتري جديد؟ آخد أوبر ولا أطلع بعربيتي؟ أي قرار فيه تكلفة ومقابلها عائد، يبقى ده دراسة جدوى. الفرق في البيزنس إن الأرقام أكبر، والقرار صعب ترجع فيه.</p>
+    </div>
+
+    <div class="block">
+      <h2>1. What counts as a project <span class="h-ar" lang="ar">يعني إيه مشروع</span></h2>
+      <p>A project is an idea that needs a <b>decision</b> and needs three things:</p>
+      <div class="stmt3">
+        <div class="s"><b>Time</b><span lang="ar">فترة زمنية</span><span class="sd">A period to plan, build and run it.</span></div>
+        <div class="s"><b>Budget</b><span lang="ar">ميزانية</span><span class="sd">The money it will take.</span></div>
+        <div class="s"><b>Location</b><span lang="ar">موقع</span><span class="sd">Where it will operate.</span></div>
+      </div>
+      <p>It can be part of a project, a small project or a huge one: a residential city, a factory and a consulting office are all projects.</p>
+      <p class="ar callout">فتح عيادة جديدة مشروع، وتوسعة قسم في مستشفى مشروع، وبناء مستشفى كامل مشروع برضه. الحجم بيختلف، لكن التلات أسئلة ثابتة: هياخد وقت قد إيه، هيتكلف كام، وهيبقى فين. وكل ما المشروع يكبر، دراسة الجدوى بتبقى أهم.</p>
+    </div>
+
+    <div class="block">
+      <h2>2. Cost-benefit analysis <span class="h-ar" lang="ar">تحليل التكلفة والعائد</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>Lecture examples</h3>
+          <p><b>A machine</b> whose output has dropped: keep repairing it, or buy a new one?</p>
+          <p><b>A car:</b> buy a new one or keep the old one; take an Uber or drive your own.</p>
+          <p><b>The state and a road:</b> the Sayeda Aisha bridge kept failing after every repair, so a new parallel road was built instead of repairing the old one again.</p>
+        </div>
+        <div class="pane">
+          <h3>The benefit is not only money</h3>
+          <p><b>Financial</b> return: profit.</p>
+          <p><b>Social</b> return: benefit to people, such as safer roads.</p>
+          <p><b>Political</b> return.</p>
+        </div>
+      </div>
+      <p class="ar callout">الدولة لما بتعمل كوبري مش بتستنى منه ربح. بتستنى إن الناس توصل أسرع وإن الحوادث تقل، وده عائد اجتماعي. ونفس الفكرة في الصحة: حملة تطعيم مجانية ممكن متجيبش جنيه، لكن العائد بتاعها إنك تمنع وباء. فلما تكتب دراسة الجدوى، متحسبش الفلوس بس.</p>
+    </div>
+
+    <div class="block">
+      <h2>3. Compare with what? <span class="h-ar" lang="ar">أقارن بإيه؟</span></h2>
+      <p>A project's return is judged against similar projects, or, when there is nothing similar, against the <b>bank interest rate</b>.</p>
+      <div class="two">
+        <div class="pane">
+          <h3>Lecture example</h3>
+          <p>Bank deposit: 20%. A project that returns 20% is not worth the effort and risk.</p>
+          <p>A project that returns 30% to 35% is worth doing.</p>
+        </div>
+        <div class="pane">
+          <h3>Why</h3>
+          <p>The bank gives you its return with almost no risk and no work. A project must pay you more than that to be worth it.</p>
+        </div>
+      </div>
+      <p class="ar callout">لو البنك بيدّيك 20% وإنت قاعد في البيت، ليه تتعب وتخاطر في مشروع بيدّيك نفس الـ 20%؟ عشان كده البنك هو الحد الأدنى. أي مشروع لازم يعدّيه بفرق يستاهل التعب والمخاطرة.</p>
+    </div>
+
+    <div class="block">
+      <h2>4. Pre-feasibility, then the detailed study <span class="h-ar" lang="ar">الدراسة المبدئية ثم التفصيلية</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>Pre-feasibility study</h3>
+          <p>Fixes the basics first:</p>
+          <p><b>The activity</b> you will invest in, <b>the location</b> and <b>the capital</b>.</p>
+          <p class="note">Example from the lecture: a consulting office in a chosen area with EGP 1 million of capital.</p>
+        </div>
+        <div class="pane">
+          <h3>Detailed feasibility study</h3>
+          <p>Then studies the project in depth. The result is one of three:</p>
+          <p><b>Accept</b>, <b>needs more data or study</b>, or <b>reject</b>.</p>
+          <p>A project that looked feasible at first can turn out not feasible once studied in detail.</p>
+        </div>
+      </div>
+      <p>The questions it answers: which field to invest in, which <b>technology</b> (what the machines are, where they come from, how many units they produce), which <b>location</b>, and how much <b>capital</b>.</p>
+      <p class="ar callout">الدكتور شبّهها بشرا عربية: الأول بتحدد الميزانية، وهتشتريها كاش ولا تقسيط، وهتستخدمها في إيه، شغل ولا عيلة. وبعدين بتدخل في الاختيار: ياباني ولا ألماني، وتويوتا ولا هوندا. نفس الحكاية في المشروع: الدراسة المبدئية بتقفل الأسئلة الكبيرة، والتفصيلية بتدخل في التفاصيل. والإجابة في الآخر ممكن تكون "لأ"، ودي إجابة محترمة جدًا، لأنها وفّرت عليك فلوسك.</p>
+    </div>
+
+    <div class="block">
+      <h2>5. The parts of a feasibility study <span class="h-ar" lang="ar">مكونات دراسة الجدوى</span></h2>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Study</th><th>Answers</th><th>In this course</th></tr></thead>
+        <tbody>
+          <tr><td><b>Market</b> feasibility</td><td>Is there demand, who are the customers and competitors, at what price?</td><td>Core</td></tr>
+          <tr><td><b>Technical</b> feasibility</td><td>Technology, machines, capacity, location</td><td>Core</td></tr>
+          <tr><td><b>Financial</b> feasibility</td><td>Costs, returns, is it worth the money?</td><td>Core</td></tr>
+          <tr><td><b>Environmental</b> feasibility</td><td>Impact on the environment</td><td>Mentioned</td></tr>
+          <tr><td><b>Legal</b> feasibility</td><td>Company form and contracts</td><td>Done by a lawyer</td></tr>
+        </tbody>
+      </table></div>
+      <p>The studies are <b>team work</b>: the market study feeds the technical study, and both feed the financial study. In practice each one is done by specialists.</p>
+      <p class="ar callout">زي التشخيص في المستشفى: التحاليل بتروح للأشعة، والاتنين بيروحوا للاستشاري اللي بياخد القرار. الدراسة السوقية بتقولك هتبيع كام، والفنية بتقولك هتحتاج مكن وعمالة قد إيه عشان تنتج الكمية دي، والمالية بتجمع الاتنين وتقولك المشروع هيكسب ولا لأ. لو الدراسة السوقية غلط، كل اللي بعدها هيطلع غلط.</p>
+    </div>
+
+    <div class="block">
+      <h2>6. The market study starts here <span class="h-ar" lang="ar">بداية الدراسة السوقية</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>1 · The customer</h3>
+          <p>The most important element. A restaurant in an area with no customers fails, however good it is.</p>
+          <h3>2 · Fixed or developing technology?</h3>
+          <p>Nokia was number one until about 2007, then lost the market because it did not keep up with how mobile technology was developing.</p>
+        </div>
+        <div class="pane">
+          <h3>3 · The market and the gap</h3>
+          <p>Know what consumers need, estimate demand, and know the competitors, to run a <b>gap analysis</b>.</p>
+          <h3>4 · Price</h3>
+          <p>Know the market price, set your selling price, and re-analyse it regularly (prices such as steel move often).</p>
+        </div>
+      </div>
+      <div class="eq">Gap = Market need − Local production − Imports</div>
+      <div class="two">
+        <div class="pane">
+          <h3>Lecture example: refrigerators</h3>
+          <div class="formula">Need 300,000 − local factories 100,000 = gap 200,000</div>
+          <div class="formula">With imports of 70,000: gap = 200,000 − 70,000 = 130,000</div>
+        </div>
+        <div class="pane">
+          <h3>How much to produce at first</h3>
+          <p>Do not try to cover the whole gap on day one. Start with about <b>20% to 25%</b> of the market's need to test whether the product is accepted.</p>
+          <p>The exception: a long-term contract, such as supplying car seats to a manufacturer for 5 to 10 years, which guarantees the sales.</p>
+        </div>
+      </div>
+      <p class="note">Dr. Khaled also said to track what is exported. The class example used only local production and imports; a fuller version adds exports back (what leaves the market does not serve local demand). Check with him which form he expects.</p>
+      <p class="ar callout">الفجوة دي هي الفرصة. لو السوق محتاج 130 ألف تلاجة ومحدش مغطيها، تقدر تدخل من غير ما تحارب حد على حصته. لكن متقولش "هنتج 130 ألف" من أول يوم. ابدأ بربعهم بس، زي ما الدكتور بيبدأ دوا جديد بجرعة صغيرة ويشوف الجسم هيستقبله إزاي، وبعدين يزوّد.</p>
+    </div>
+  </article>
+
+  <!-- Lecture 03 -->
+  <article data-issue-body="3" hidden>
+    <div class="ihead">
+      <span class="label">Lecture 03 · 25 Dec 2026 (morning) · Part Two</span>
+      <h2>Markets, demand and supply <span class="h-ar" lang="ar">الأسواق والطلب والعرض</span></h2>
+      <p class="lead">Before the market study, everyone needs the economic background: what kind of market the project enters, and how demand and supply set the price. Slides: Mankiw, Chapter 4.</p>
+      <p class="ar callout">الجزء ده أساسي لخريجي الطب والهندسة والعلوم، لأن خريجي التجارة واخدينه قبل كده. ومن غيره مش هتعرف تقرا السوق في مشروعك: السعر بيتحدد إزاي، وإيه اللي بيخلّي الطلب يزيد أو يقل.</p>
+    </div>
+
+    <div class="block">
+      <h2>1. Four types of market <span class="h-ar" lang="ar">أنواع الأسواق الأربعة</span></h2>
+      <p>A <b>market</b> is a group of buyers and sellers of a particular product. Your project must state which type of market it enters.</p>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Market</th><th>Sellers</th><th>Product</th><th>Entry &amp; exit</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td><b>Perfect competition</b><br><span lang="ar">المنافسة الكاملة</span></td><td>Very many buyers and sellers</td><td>Identical</td><td>Free</td><td>Price taker</td></tr>
+          <tr><td><b>Monopoly</b><br><span lang="ar">الاحتكار</span></td><td>One seller (or one buyer)</td><td>Unique, no substitute</td><td>Blocked</td><td>Price maker</td></tr>
+          <tr><td><b>Monopolistic competition</b><br><span lang="ar">المنافسة الاحتكارية</span></td><td>Many</td><td>Differentiated</td><td>Free</td><td>Compete on price, quality, after-sales service</td></tr>
+          <tr><td><b>Oligopoly</b><br><span lang="ar">احتكار القلة</span></td><td>A few, about 4 to 10</td><td>Same or similar</td><td>Hard</td><td>Agreements (cartel); game theory</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="pane">
+          <h3>Lecture examples</h3>
+          <p><b>One buyer:</b> sugar-cane farmers in Upper Egypt sell to the state, the single buyer.</p>
+          <p><b>Monopolistic competition:</b> televisions. Samsung, LG, Sony and Toshiba sell the same product, but differ in quality, price, spare parts and service.</p>
+        </div>
+        <div class="pane">
+          <h3>Oligopoly and game theory</h3>
+          <p>A few firms agree on a price and share the market. One of them may break the deal and cut its price to grab share; the others react, sometimes together, to push it out. Surviving depends on how long you can bear a price war.</p>
+        </div>
+      </div>
+      <p class="ar callout">لو هتفتح صيدلية، إنت داخل سوق فيه منافسين كتير، فلازم تتميز بخدمة أو توصيل أو أسعار. ولو داخل سوق فيه 4 أو 5 شركات كبار ماسكينه، متتوقعش إنهم هيسيبولك مكان. ممكن يكسروا الأسعار لحد ما تخرج. عشان كده نوع السوق بيحدد استراتيجيتك من الأول.</p>
+      <p class="note">In this chapter the slides assume markets are perfectly competitive.</p>
+    </div>
+
+    <div class="block">
+      <h2>2. Demand and the law of demand <span class="h-ar" lang="ar">الطلب وقانون الطلب</span></h2>
+      <p><b>Quantity demanded</b> is the amount buyers are <b>willing and able</b> to buy. Both are needed: wanting it is not enough without the money.</p>
+      <div class="eq">Law of demand: price ↑ → quantity demanded ↓, and price ↓ → quantity demanded ↑ (other things equal)</div>
+      <p><b>Demand</b> (the whole relationship) is not the same as <b>quantity demanded</b> (one point on it). Dr. Khaled stressed this difference.</p>
+      <div class="two">
+        <div class="pane">
+          <h3>Demand schedule: one buyer's coffees</h3>
+          <div class="scroll"><table class="cmp">
+            <thead><tr><th>Price</th><th>$0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+            <tbody><tr><td>Qd</td><td>16</td><td>14</td><td>12</td><td>10</td><td>8</td><td>6</td><td>4</td></tr></tbody>
+          </table></div>
+          <p class="note">On the curve, quantity goes on the horizontal axis and price on the vertical axis.</p>
+        </div>
+        <div class="pane">
+          <h3>Market demand = sum of individuals</h3>
+          <p>Add the quantities of all buyers at each price. With two buyers (16 + 8 at $0, down to 4 + 2 at $6):</p>
+          <div class="scroll"><table class="cmp">
+            <thead><tr><th>Price</th><th>$0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+            <tbody><tr><td>Market Qd</td><td>24</td><td>21</td><td>18</td><td>15</td><td>12</td><td>9</td><td>6</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+      <p class="ar callout">"الطلب" هو المنحنى كله، و"الكمية المطلوبة" نقطة واحدة عليه. لما سعر الكشف يزيد، عدد المرضى اللي هيجوا بيقل، وده تغير في الكمية المطلوبة، يعني نزلنا على نفس المنحنى. لكن لو حصلت حملة توعية خلّت الناس تعمل كشف دوري، هيجيلك مرضى أكتر عند نفس السعر، وده تغير في الطلب نفسه، يعني المنحنى كله اتحرك.</p>
+    </div>
+
+    <div class="block">
+      <h2>3. Movement along vs a shift of the curve <span class="h-ar" lang="ar">الحركة على المنحنى مقابل انتقاله</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>Change in quantity demanded</h3>
+          <p>Caused by the good's <b>own price only</b>: a movement along the same curve.</p>
+        </div>
+        <div class="pane">
+          <h3>Change in demand</h3>
+          <p>Caused by a non-price factor: the whole curve <b>shifts right</b> (increase) or <b>left</b> (decrease).</p>
+        </div>
+      </div>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Demand shifter</th><th>Effect</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Number of buyers (population)</td><td>More buyers → shifts right</td><td>Egypt grows from 100 to 120 million: more loaves demanded at the same EGP 3</td></tr>
+          <tr><td>Income</td><td>Normal good: income ↑ → right. Inferior good: income ↑ → left</td><td>A poor family that inherits money stops buying foul and taameya and buys meat and fish</td></tr>
+          <tr><td>Prices of related goods</td><td>Substitute's price ↑ → right. Complement's price ↑ → left</td><td>Tea price ↑ → more coffee. Computer price ↑ → less software</td></tr>
+          <tr><td>Tastes</td><td>Toward the good → right</td><td>From Nokia to iPhone and Samsung; news that oranges prevent colds</td></tr>
+          <tr><td>Expectations</td><td>Can shift either way now</td><td>Expecting a raise → more restaurant meals now; fearing job loss → fewer new cars</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Dr. Khaled said he would come back to related goods in more detail; the row above follows the slides.</p>
+      <p class="ar callout">الفول والطعمية في مثال الدكتور "سلعة دنيا" (inferior good): لما الدخل يزيد، الناس بتشتري منها أقل مش أكتر. ونفس الفكرة في الصحة: المريض اللي دخله زاد ممكن يسيب المستشفى الحكومي ويروح خاص. فالطلب على المستشفى الحكومي قل مع إن الدخل زاد. ولو مشروعك بيبيع سلعة دنيا، الرخاء في البلد ممكن يضرك بدل ما ينفعك.</p>
+    </div>
+
+    <div class="block">
+      <h2>4. Supply <span class="h-ar" lang="ar">العرض</span></h2>
+      <p><b>Quantity supplied</b> is what sellers are willing and able to sell. <b>Law of supply:</b> price ↑ → quantity supplied ↑, other things equal.</p>
+      <div class="two">
+        <div class="pane">
+          <h3>Supply schedule: one café's teas</h3>
+          <div class="scroll"><table class="cmp">
+            <thead><tr><th>Price</th><th>$0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+            <tbody><tr><td>Qs</td><td>0</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr>
+            <tr><td>Market Qs (two cafés)</td><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr></tbody>
+          </table></div>
+        </div>
+        <div class="pane">
+          <h3>Supply shifters</h3>
+          <p><b>Input prices</b> (wages, raw materials): cheaper milk → more teas at each price → shifts right.</p>
+          <p><b>Technology</b>: cost-saving technology → right.</p>
+          <p><b>Number of sellers</b>: more sellers → right.</p>
+          <p><b>Expectations</b>: expecting higher future prices, sellers of a storable good hold stock now → left.</p>
+        </div>
+      </div>
+      <p class="ar callout">لو سعر الخامات نزل، المعمل يقدر يعمل تحاليل أكتر بنفس السعر، فمنحنى العرض بيروح يمين. ولو جهاز جديد خلّى التحليل ياخد نص الوقت، نفس الحكاية. أما التوقعات فمثالها مخزن بيشيل البضاعة لأنه متوقع السعر يزيد، وده ينفع بس في سلعة متتلفش.</p>
+      <p class="note">Supply was covered in the part of the session after the transcript ends; this section follows the slides.</p>
+    </div>
+
+    <div class="block">
+      <h2>5. Equilibrium, surplus and shortage <span class="h-ar" lang="ar">التوازن والفائض والعجز</span></h2>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Price</th><th>$0</th><th>1</th><th>2</th><th><b>3</b></th><th>4</th><th>5</th><th>6</th></tr></thead>
+        <tbody>
+          <tr><td>Qd</td><td>24</td><td>21</td><td>18</td><td><b>15</b></td><td>12</td><td>9</td><td>6</td></tr>
+          <tr><td>Qs</td><td>0</td><td>5</td><td>10</td><td><b>15</b></td><td>20</td><td>25</td><td>30</td></tr>
+        </tbody>
+      </table></div>
+      <div class="stmt3">
+        <div class="s"><b>Equilibrium</b><span lang="ar">التوازن</span><span class="sd">P = $3, Q = 15: quantity supplied equals quantity demanded.</span></div>
+        <div class="s"><b>Surplus at $5</b><span lang="ar">فائض</span><span class="sd">Qs 25 − Qd 9 = 16 extra. Sellers cut prices until equilibrium.</span></div>
+        <div class="s"><b>Shortage at $1</b><span lang="ar">عجز</span><span class="sd">Qd 21 − Qs 5 = 16 missing. Sellers raise prices until equilibrium.</span></div>
+      </div>
+      <p class="ar callout">السوق بيصلّح نفسه زي الجسم ما بيرجّع الحرارة لـ 37. لو السعر عالي، البضاعة بتتكوّم، فالبياعين بينزّلوا السعر. ولو السعر واطي، الناس بتقف طوابير، فالسعر بيعلى. وفي الحالتين السوق بيرجع لنقطة التوازن. وده مهم لمشروعك: لو حطيت سعر أعلى من السوق، هيتبقى عندك مخزون مش بيتباع.</p>
+      <p class="note">Slide check: on the first demand schedule the column is headed "Price of lattes" while the example is about coffees. It is the same example; the heading is a leftover.</p>
+    </div>
+  </article>
+
+  <!-- Lecture 04 -->
+  <article data-issue-body="4">
+    <div class="ihead">
+      <span class="label">Lecture 04 · 25 Dec 2026 (afternoon) · Part Two</span>
+      <h2>Elasticity <span class="h-ar" lang="ar">المرونة</span></h2>
+      <p class="lead"><b>Elasticity</b> is a numerical measure of how strongly quantity demanded or supplied responds to a change in one of its determinants. The law of demand says quantity falls when price rises; elasticity says <b>by how much</b>, and so whether your revenue rises or falls. Slides: Mankiw, Chapter 5.</p>
+      <p class="ar callout">قانون الطلب بيقولك: لو رفعت السعر، هتبيع أقل. بس ده مش كفاية عشان تاخد قرار. السؤال الحقيقي: هتبيع أقل بكام؟ لو الكمية هتقل شوية صغيرين، يبقى رفع السعر هيزوّد إيرادك. ولو هتقل كتير، هيضرّك. والمرونة هي الرقم اللي بيجاوب على السؤال ده.</p>
+    </div>
+
+    <div class="block">
+      <h2>1. The scenario <span class="h-ar" lang="ar">السيناريو</span></h2>
+      <p>You design websites at <b>$200</b> each and sell <b>12 a month</b>. Your costs are rising, including the opportunity cost of your time, so you consider raising the price to <b>$250</b>. How many fewer websites will you sell, and will your revenue fall or rise?</p>
+      <p class="ar callout">نفس السؤال اللي أي صاحب عيادة بيسأله لما يفكر يرفع الكشف من 200 لـ 250: هخسر مرضى قد إيه؟ والدخل بتاعي هيزيد ولا هيقل؟ الإجابة مش ثابتة، وبتعتمد على قد إيه المرضى حساسين للسعر. وده بالظبط اللي المرونة بتقيسه.</p>
+    </div>
+
+    <div class="block">
+      <h2>2. Price elasticity of demand <span class="h-ar" lang="ar">مرونة الطلب السعرية</span></h2>
+      <div class="eq">Price elasticity of demand = % change in quantity demanded ÷ % change in price</div>
+      <div class="two">
+        <div class="pane">
+          <h3>Slide example</h3>
+          <p>Price rises by 10%; quantity falls by 15%.</p>
+          <div class="formula">E = 15% ÷ 10% = 1.5</div>
+          <p>Read it as: a 1% change in price changes quantity demanded by 1.5%.</p>
+        </div>
+        <div class="pane">
+          <h3>The midpoint method</h3>
+          <p>Divide the change by the <b>average</b> of the start and end values, so the answer is the same in either direction.</p>
+          <div class="formula">% change = (end − start) ÷ ((end + start) ÷ 2) × 100</div>
+        </div>
+      </div>
+      <p>Putting both percentages together gives the shortcut Dr. Khaled asked everyone to write down:</p>
+      <div class="eq">E = (Q2 − Q1) ÷ (P2 − P1) × (P2 + P1) ÷ (Q2 + Q1)</div>
+      <div class="two">
+        <div class="pane">
+          <h3>Class example 1</h3>
+          <p>P1 = 10, Q1 = 100 → P2 = 12, Q2 = 70</p>
+          <div class="formula">(70 − 100) ÷ (12 − 10) = −30 ÷ 2 = −15</div>
+          <div class="formula">(12 + 10) ÷ (70 + 100) = 22 ÷ 170 = 0.1294</div>
+          <div class="formula">E = −15 × 0.1294 = −1.94</div>
+        </div>
+        <div class="pane">
+          <h3>Slide example: the websites</h3>
+          <p>P: 200 → 250, Q: 12 → 8</p>
+          <div class="formula">% ΔP = 50 ÷ 225 = 22.2%</div>
+          <div class="formula">% ΔQ = 4 ÷ 10 = 40.0%</div>
+          <div class="formula">E = 40 ÷ 22.2 = 1.8</div>
+        </div>
+      </div>
+      <p class="ar callout">القانون فيه جزئين: الجزء الأول (التغير في الكمية على التغير في السعر) بيقولك الكمية اتحركت قد إيه مع كل جنيه. والجزء التاني (مجموع الأسعار على مجموع الكميات) بيحوّل الكلام لنسب مئوية، عشان تقارن تحاليل بالجنيه مع كشف بالجنيه مع أي سلعة تانية. وخد بالك من الترتيب: لو بدأت بـ Q2 − Q1 فوق، لازم تبدأ بـ P2 − P1 تحت. ولو عكست واحدة بس، الإشارة هتبوظ.</p>
+      <div class="flag"><b>Check with Dr. Khaled · the minus sign.</b> The slides drop the minus sign and report elasticity as a positive number. Dr. Khaled keeps it: the answer <b>must</b> come out negative because price and quantity move in opposite directions, and if it does not, you made a mistake. Then you read the number itself (2.11, 0.49, 1). Also, slide 45 computes % ΔQ as (12 − 8), start minus end, while % ΔP uses end minus start; that is why the slide gets a positive 1.8. In his exam, follow his rule.</div>
+    </div>
+
+    <div class="block">
+      <h2>3. Reading the number <span class="h-ar" lang="ar">الرقم معناه إيه</span></h2>
+      <div class="stmt3">
+        <div class="s"><b>|E| &gt; 1 · Elastic</b><span lang="ar">طلب مرن</span><span class="sd">Quantity reacts more than price.</span></div>
+        <div class="s"><b>|E| &lt; 1 · Inelastic</b><span lang="ar">طلب غير مرن</span><span class="sd">Quantity reacts less than price.</span></div>
+        <div class="s"><b>|E| = 1 · Unit elastic</b><span lang="ar">مرونة الوحدة</span><span class="sd">Quantity reacts exactly as much as price.</span></div>
+      </div>
+      <h3>The three class cases, with total revenue</h3>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Case</th><th>P1, Q1</th><th>P2, Q2</th><th>Working</th><th>E</th><th>Total revenue</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>9, 100</td><td>10, 80</td><td>(−20 ÷ 1) × (19 ÷ 180)</td><td><b>−2.11</b> elastic</td><td>900 → 800, falls</td></tr>
+          <tr><td>2</td><td>9, 100</td><td>10, 95</td><td>(−5 ÷ 1) × (19 ÷ 195)</td><td><b>−0.49</b> inelastic</td><td>900 → 950, rises</td></tr>
+          <tr><td>3</td><td>9, 100</td><td>10, 90</td><td>(−10 ÷ 1) × (19 ÷ 190)</td><td><b>−1.00</b> unit</td><td>900 → 900, unchanged</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">The total revenue column (P × Q) was part of the table Dr. Khaled set; the transcript ends before he filled it in, so the figures above are worked out from his numbers.</p>
+      <p class="ar callout">رقم 2.11 معناه: لو السعر اتغير 1%، الكمية هتتغير 2.11%. والدكتور ركّز على كلمة "اتغير": لو قلتلك السعر اتغير من غير ما أقول زاد ولا قل، يبقى الكمية "هتتغير" وبس. لكن لو قلتلك السعر زاد 1%، يبقى الكمية هتقل 2.11%. ولو السعر قل 1%، الكمية هتزيد 2.11%.</p>
+    </div>
+
+    <div class="block">
+      <h2>4. What makes demand elastic <span class="h-ar" lang="ar">إيه اللي بيخلّي الطلب مرن</span></h2>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Determinant</th><th>More elastic</th><th>Less elastic</th></tr></thead>
+        <tbody>
+          <tr><td>Close substitutes</td><td>Breakfast cereal (bread, eggs, cheese instead)</td><td>Sunscreen (no close substitute)</td></tr>
+          <tr><td>Necessity or luxury</td><td>A Caribbean cruise (luxury)</td><td>Insulin for a diabetic (necessity)</td></tr>
+          <tr><td>How narrowly defined</td><td>"Coffee" (tea, water, juice instead)</td><td>"Drink" (hardly any substitute)</td></tr>
+          <tr><td>Time horizon</td><td>Long run</td><td>Short run</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Rule of thumb:</b> the flatter the demand curve, the bigger the elasticity; the steeper, the smaller.</p>
+      <p class="ar callout">مريض السكر هيشتري الإنسولين لو سعره زاد الضعف، لأنه مالوش بديل ومش رفاهية. أما عمليات التجميل والرحلات فأول حاجة الناس بتلغيها لما الأسعار تعلى. وده سؤال لازم تجاوبه في مشروعك: المنتج بتاعي ضرورة ولا رفاهية؟ وليه بدائل قريبة ولا لأ؟ الإجابة هتحدد قد إيه تقدر تتحكم في السعر.</p>
+    </div>
+
+    <div class="block">
+      <h2>5. Elasticity and total revenue <span class="h-ar" lang="ar">المرونة والإيراد الكلي</span></h2>
+      <div class="eq">Total revenue = P × Q</div>
+      <p>A price rise has two opposite effects: more revenue on each unit, but fewer units sold. Which one wins depends on elasticity.</p>
+      <div class="two">
+        <div class="pane">
+          <h3>Elastic demand (E = 1.8)</h3>
+          <p>$200 × 12 = <b>$2,400</b> → $250 × 8 = <b>$2,000</b></p>
+          <p>The loss from fewer sales is bigger than the gain from the higher price: <b>revenue falls</b>.</p>
+        </div>
+        <div class="pane">
+          <h3>Inelastic demand (E = 0.82)</h3>
+          <p>If sales only fall to 10: $250 × 10 = <b>$2,500</b></p>
+          <p>The gain from the higher price is bigger: <b>revenue rises</b>.</p>
+        </div>
+      </div>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>Demand</th><th>Raise the price</th><th>Cut the price</th></tr></thead>
+        <tbody>
+          <tr><td>Elastic (|E| &gt; 1)</td><td>Revenue falls</td><td>Revenue rises</td></tr>
+          <tr><td>Inelastic (|E| &lt; 1)</td><td>Revenue rises</td><td>Revenue falls</td></tr>
+          <tr><td>Unit (|E| = 1)</td><td>No change</td><td>No change</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ar callout">لو منتجك مرن، رفع السعر هيطفّش الزباين وإيرادك هينزل. والأحسن ساعتها تفكر في التخفيض أو العروض. ولو منتجك غير مرن، زي تحليل ضروري أو دوا مالوش بديل، رفع السعر هيزوّد الإيراد. وده الحساب اللي هتحتاجه في الدراسة السوقية لما تحدد سعر بيع منتجك.</p>
+    </div>
+
+    <div class="block">
+      <h2>6. Other elasticities <span class="h-ar" lang="ar">أنواع تانية من المرونة</span></h2>
+      <div class="two">
+        <div class="pane">
+          <h3>Price elasticity of supply</h3>
+          <div class="formula">% change in quantity supplied ÷ % change in price</div>
+          <p>Measures sellers' price sensitivity. Use the midpoint method too.</p>
+        </div>
+        <div class="pane">
+          <h3>Income elasticity of demand</h3>
+          <div class="formula">% change in quantity demanded ÷ % change in income</div>
+          <p><b>Normal goods:</b> greater than 0. <b>Inferior goods:</b> less than 0.</p>
+        </div>
+      </div>
+      <p class="ar callout">مرونة الدخل بترجعنا لمثال الفول والطعمية: لما الدخل يزيد والطلب على السلعة يقل، تطلع مرونة الدخل بالسالب، ويبقى دي سلعة دنيا. وأغلب الحاجات اللي بنشتريها سلع عادية، مرونتها موجبة، يعني الدخل يزيد فالطلب يزيد.</p>
+      <p class="note">The chapter's objectives also mention cross-price elasticity; the slides shared so far do not cover it. Two more lectures are still to be uploaded.</p>
+    </div>
+  </article>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="panel" id="cards" role="tabpanel" aria-labelledby="t-cards" hidden>
+  <div class="block">
+    <div class="deckbar">
+      <div class="seg" id="fc-seg" role="group" aria-label="Choose deck"></div>
+      <span class="progress" id="fc-known"></span>
+    </div>
+    <div class="meter"><i id="fc-bar"></i></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
+    <div class="controls">
+      <button class="btn" id="fc-prev">Previous</button>
+      <button class="btn primary" id="fc-flip">Flip</button>
+      <button class="btn" id="fc-next">Next</button>
+      <span class="progress" id="fc-pos" style="align-self:center"></span>
+      <span class="spacer"></span>
+      <button class="btn good" id="fc-mark">Mark as known</button>
+      <button class="btn" id="fc-review">Unknown only</button>
+      <button class="btn" id="fc-shuffle">Shuffle</button>
+    </div>
+    <p class="note">Tap the card to flip it. On a keyboard, use the arrow keys and space.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+  <div class="block">
+    <div class="seg" id="qz-seg" role="group" aria-label="Choose questions"></div>
+    <div class="score">
+      <span>Score</span><b class="mono" id="qz-score">0 / 0</b>
+      <span class="note" id="qz-left"></span>
+      <span class="spacer"></span>
+      <button class="btn" id="qz-reset">Start over</button>
+    </div>
+  </div>
+  <div class="block" id="qz-list"></div>
+</section>
+
+<!-- FORMULAS -->
+<section class="panel" id="formulas" role="tabpanel" aria-labelledby="t-formulas" hidden>
+  <div class="block">
+    <span class="label">Grows with every lecture</span>
+    <h2>Formula sheet</h2>
+    <p class="lead">Every formula and decision rule from the course so far, tagged with the lecture it came from.</p>
+    <div class="fgrid" id="f-grid"></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>MBA Platform</b> · An independent study companion for the Feasibility Studies and Project Appraisal course, Arab Academy for Management, Banking &amp; Financial Sciences. Not an official Academy publication; the lecture slides remain the reference.</span>
+    <span>The public site counts anonymous visits with GoatCounter: no cookies, no names and no personal data.</span>
+    <span class="ar">تم إعداد وتصميم هذه الحزمة بواسطة تقنيات الذكاء الاصطناعي وتطويرها لتناسب كل الخلفيات، الطبية والهندسية والإدارية والتسويقية.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+  /* ===== Course data: add a new lecture by appending to these arrays ===== */
+  var ISSUES=[
+ {
+  "n": 1,
+  "title": "How the course and the project work",
+  "sub": "Grade split · Presentation rules · Groups of three · Choosing a project · The AI rule"
+ },
+ {
+  "n": 2,
+  "title": "What a feasibility study is",
+  "sub": "Project = time, budget, location · Cost-benefit · Pre-feasibility vs detailed · Five studies · Gap analysis"
+ },
+ {
+  "n": 3,
+  "title": "Markets, demand and supply",
+  "sub": "Four market types · Law of demand · Shifts vs movements · Supply · Equilibrium"
+ },
+ {
+  "n": 4,
+  "title": "Elasticity",
+  "sub": "Price elasticity of demand · Midpoint method · Elastic vs inelastic · Total revenue · Income elasticity"
+ }
+];
+  var NEXT="Two more lectures are still to be uploaded";
+
+  var CARDS=[
+ {
+  "i": 1,
+  "t": "Course grade split",
+  "tAr": "توزيع درجة المادة",
+  "en": "100 marks: the written project report is 75 (in English, on time) and the group presentation is 25.",
+  "ar": "المشروع المكتوب عليه 75 درجة، والعرض عليه 25. يعني الشغل الحقيقي في المشروع، والبرزنتيشن هو اللي بيكمّل."
+ },
+ {
+  "i": 1,
+  "t": "Missing the presentation",
+  "tAr": "الغياب عن العرض",
+  "en": "A student who misses the group presentation, for any reason, loses its 25 marks.",
+  "ar": "سفر، تعب، ظرف طارئ: كله بيضيّع الـ 25 درجة. فاحجز اليوم ده من دلوقتي."
+ },
+ {
+  "i": 1,
+  "t": "Individual marks in a group",
+  "tAr": "الدرجة الفردية جوه الجروب",
+  "en": "Members of one group can get different marks, based on their answers in the presentation and their attendance, which the system records automatically.",
+  "ar": "الدكتور ممكن يسأل أي حد في الجروب عن أي جزء. اللي يرد كويس ياخد أعلى، حتى لو الجروب واحد."
+ },
+ {
+  "i": 1,
+  "t": "Choosing the project",
+  "tAr": "اختيار المشروع",
+  "en": "Choose a type of business that already exists, so real data can be collected from the industry or existing companies. Do not change it halfway.",
+  "ar": "أهم سؤال: هقدر أجيب أرقام عن المشروع ده؟ معمل تحاليل أو مدرسة أسهل بكتير من فكرة جديدة مالهاش أي داتا."
+ },
+ {
+  "i": 1,
+  "t": "Project limits",
+  "tAr": "حدود المشروع",
+  "en": "Groups of three students at most; starting capital no more than EGP 50 million (both set in Lecture 02).",
+  "ar": "تلاتة بالكتير في الجروب، ورأس المال ميعديش 50 مليون جنيه."
+ },
+ {
+  "i": 1,
+  "t": "The AI rule",
+  "tAr": "قاعدة الذكاء الاصطناعي",
+  "en": "A project written by AI gets zero. The group must do the analysis and writing itself.",
+  "ar": "استخدم أي أداة عشان تفهم، لكن المشروع نفسه لازم يبقى شغلك إنت وجروبك، وإلا الدرجة صفر."
+ },
+ {
+  "i": 2,
+  "t": "Project",
+  "tAr": "المشروع",
+  "en": "An idea that requires a decision and needs three things: time, budget and location. It can be part of a project, small or huge.",
+  "ar": "عيادة جديدة أو مستشفى كامل: الاتنين مشروع، والتلات أسئلة ثابتة: وقت قد إيه، فلوس قد إيه، وفين."
+ },
+ {
+  "i": 2,
+  "t": "Feasibility study",
+  "tAr": "دراسة الجدوى",
+  "en": "A study that answers whether a project is feasible, should it be done or not. At its core it is a cost-benefit analysis.",
+  "ar": "بتدفع تكلفة عشان تاخد عائد. الدراسة بتقولك العائد يستاهل التكلفة ولا لأ."
+ },
+ {
+  "i": 2,
+  "t": "Cost-benefit analysis",
+  "tAr": "تحليل التكلفة والعائد",
+  "en": "Comparing what a decision costs with what it returns. Example: keep repairing an old machine or buy a new one.",
+  "ar": "زي قرار المستشفى: نصلّح جهاز الأشعة القديم للمرة العاشرة، ولا نشتري جديد ونرتاح؟"
+ },
+ {
+  "i": 2,
+  "t": "Types of return",
+  "tAr": "أنواع العائد",
+  "en": "A project's return can be financial, social or political; it does not have to be money.",
+  "ar": "حملة تطعيم مجانية مش بتجيب فلوس، لكن عائدها الاجتماعي ضخم. فمتحسبش الفلوس بس."
+ },
+ {
+  "i": 2,
+  "t": "Benchmark: the bank rate",
+  "tAr": "المقارنة بفايدة البنك",
+  "en": "With no similar project to compare with, compare the project's return with the bank interest rate. A 20% project against a 20% bank deposit is not worth it; 30% to 35% is.",
+  "ar": "البنك بيدّيك عائده وإنت قاعد في البيت من غير مخاطرة. يبقى أي مشروع لازم يعدّيه بفرق يستاهل."
+ },
+ {
+  "i": 2,
+  "t": "Pre-feasibility study",
+  "tAr": "دراسة الجدوى المبدئية",
+  "en": "The first step: fixes the activity to invest in, the location and the capital, before the detailed study.",
+  "ar": "بتقفل الأسئلة الكبيرة الأول: هشتغل في إيه، فين، وبكام. وبعدها تدخل في التفاصيل."
+ },
+ {
+  "i": 2,
+  "t": "Outcomes of the study",
+  "tAr": "نتائج الدراسة",
+  "en": "Accept the project, ask for more data or study, or reject it. A project can look feasible at first and turn out not feasible in detail.",
+  "ar": "\"لأ\" إجابة محترمة جدًا، لأنها وفّرت عليك فلوس كنت هتضيّعها."
+ },
+ {
+  "i": 2,
+  "t": "Five feasibility studies",
+  "tAr": "الدراسات الخمس",
+  "en": "Market, technical, financial, environmental and legal. The course works on the first three; the legal study is done by a lawyer.",
+  "ar": "السوقية بتقولك هتبيع كام، والفنية هتنتج إزاي، والمالية هتكسب ولا لأ. ودول التلاتة اللي هنشتغل عليهم."
+ },
+ {
+  "i": 2,
+  "t": "Feasibility as team work",
+  "tAr": "الدراسة شغل فريق",
+  "en": "Each study feeds the next: the market study feeds the technical study, and both feed the financial study.",
+  "ar": "زي التحاليل اللي بتروح للأشعة، والاتنين بيروحوا للاستشاري. لو الدراسة السوقية غلط، كل اللي بعدها غلط."
+ },
+ {
+  "i": 2,
+  "t": "Gap analysis",
+  "tAr": "تحليل الفجوة",
+  "en": "The part of market need that no one covers: need minus local production minus imports. The gap is the room a new project can enter.",
+  "f": "Gap = Need − Local production − Imports",
+  "ar": "لو السوق محتاج 300 ألف تلاجة، والمصانع بتغطي 100 ألف، والاستيراد 70 ألف، يبقى الفرصة 130 ألف."
+ },
+ {
+  "i": 2,
+  "t": "Market entry share",
+  "tAr": "نسبة الدخول للسوق",
+  "en": "Start by covering about 20% to 25% of the market's need to test acceptance, unless a long-term contract guarantees the sales.",
+  "ar": "زي الدوا الجديد: تبدأ بجرعة صغيرة وتشوف الجسم هيستقبله إزاي، وبعدين تزوّد."
+ },
+ {
+  "i": 2,
+  "t": "Fixed vs developing technology",
+  "tAr": "تكنولوجيا ثابتة أم متطورة",
+  "en": "Ask whether the product's technology is stable or keeps developing. Nokia led the mobile market until about 2007, then lost it by not keeping up.",
+  "ar": "لو مجالك بيتطور بسرعة، لازم تخطط إزاي هتفضل ملاحق، وإلا هتبقى نوكيا الجاية."
+ },
+ {
+  "i": 3,
+  "t": "Market",
+  "tAr": "السوق",
+  "en": "A group of buyers and sellers of a particular product.",
+  "ar": "مش مكان، السوق هو الناس: اللي بيشتروا واللي بيبيعوا سلعة معينة."
+ },
+ {
+  "i": 3,
+  "t": "Perfect competition",
+  "tAr": "المنافسة الكاملة",
+  "en": "Very many buyers and sellers, an identical product, free entry and exit; each firm is a price taker.",
+  "ar": "محدش فيهم يقدر يأثر على السعر لوحده. السعر بيتفرض على الكل."
+ },
+ {
+  "i": 3,
+  "t": "Monopoly",
+  "tAr": "الاحتكار",
+  "en": "One seller (or, in some cases, one buyer), a unique product with no substitute, no free entry or exit; the firm is a price maker.",
+  "ar": "مثال المشتري الواحد: الدولة اللي بتشتري قصب السكر من الفلاحين في الصعيد."
+ },
+ {
+  "i": 3,
+  "t": "Monopolistic competition",
+  "tAr": "المنافسة الاحتكارية",
+  "en": "Many sellers of differentiated products with free entry and exit; they compete on price, quality and after-sales service.",
+  "ar": "زي التلفزيونات: سامسونج وإل جي وسوني كلهم تلفزيون، لكن كل واحد مختلف في الجودة والسعر والخدمة."
+ },
+ {
+  "i": 3,
+  "t": "Oligopoly",
+  "tAr": "احتكار القلة",
+  "en": "A few firms (about 4 to 10) that often agree on price and share the market; game theory describes how one may break the deal and how the rest react.",
+  "ar": "لو واحد كسر الاتفاق ونزّل السعر، الباقيين ممكن يتفقوا عليه ويخرّجوه من السوق."
+ },
+ {
+  "i": 3,
+  "t": "Quantity demanded",
+  "tAr": "الكمية المطلوبة",
+  "en": "The amount of a good buyers are willing and able to buy. Both willingness and ability are needed.",
+  "ar": "عايز تشتري ومعاك فلوس. لو ناقصة واحدة منهم، يبقى مش طلب."
+ },
+ {
+  "i": 3,
+  "t": "Law of demand",
+  "tAr": "قانون الطلب",
+  "en": "An inverse relation between price and quantity demanded, other things equal: price up, quantity down; price down, quantity up.",
+  "ar": "الكشف يغلى، المرضى يقلّوا. الكشف يرخص، المرضى يزيدوا. مع بقاء باقي العوامل ثابتة."
+ },
+ {
+  "i": 3,
+  "t": "Demand vs quantity demanded",
+  "tAr": "الطلب مقابل الكمية المطلوبة",
+  "en": "Demand is the whole price-quantity relationship (the curve); quantity demanded is one point on it.",
+  "ar": "الدكتور أكّد على الفرق ده: الطلب هو المنحنى كله، والكمية المطلوبة نقطة واحدة عليه."
+ },
+ {
+  "i": 3,
+  "t": "Market demand",
+  "tAr": "الطلب الكلي",
+  "en": "The sum of the quantities demanded by all buyers at each price.",
+  "ar": "طلب كل واحد فيكم لوحده طلب فردي. لو جمعناكم كلكم عند كل سعر، يطلع الطلب الكلي."
+ },
+ {
+  "i": 3,
+  "t": "Shift vs movement",
+  "tAr": "انتقال المنحنى مقابل الحركة عليه",
+  "en": "A change in the good's own price moves along the curve (change in quantity demanded). Any other factor shifts the whole curve (change in demand).",
+  "ar": "السعر بس هو اللي بيحرّكك على نفس المنحنى. أي حاجة تانية بتنقل المنحنى كله يمين أو شمال."
+ },
+ {
+  "i": 3,
+  "t": "Demand shifters",
+  "tAr": "العوامل اللي بتنقل الطلب",
+  "en": "Number of buyers, income, prices of related goods, tastes and expectations.",
+  "ar": "عدد الناس، الدخل، أسعار السلع المرتبطة، الأذواق، والتوقعات. دول خمسة احفظهم."
+ },
+ {
+  "i": 3,
+  "t": "Inferior good",
+  "tAr": "السلعة الدنيا",
+  "en": "A good whose demand falls when income rises; the demand curve shifts left.",
+  "ar": "مثال الدكتور: الأسرة اللي ورثت بطّلت فول وطعمية واشترت لحمة وسمك."
+ },
+ {
+  "i": 3,
+  "t": "Substitutes vs complements",
+  "tAr": "البدائل مقابل السلع المكملة",
+  "en": "Substitutes: a rise in one's price raises demand for the other (tea and coffee). Complements: a rise in one's price lowers demand for the other (computers and software).",
+  "ar": "الشاي غلي، الناس راحت للقهوة. الكمبيوتر غلي، الناس اشترت برامج أقل."
+ },
+ {
+  "i": 3,
+  "t": "Law of supply",
+  "tAr": "قانون العرض",
+  "en": "Quantity supplied rises when the price rises, other things equal.",
+  "ar": "السعر يعلى، البيّاع يتحمّس ويعرض أكتر."
+ },
+ {
+  "i": 3,
+  "t": "Supply shifters",
+  "tAr": "العوامل اللي بتنقل العرض",
+  "en": "Input prices, technology, number of sellers and expectations.",
+  "ar": "الخامات رخصت أو التكنولوجيا اتحسنت أو البيّاعين زادوا، يبقى العرض يروح يمين."
+ },
+ {
+  "i": 3,
+  "t": "Equilibrium",
+  "tAr": "التوازن",
+  "en": "The price at which quantity supplied equals quantity demanded. In the class table: P = $3, Q = 15.",
+  "ar": "النقطة اللي السوق بيرجعلها لوحده، زي الجسم ما بيرجّع الحرارة لـ 37."
+ },
+ {
+  "i": 3,
+  "t": "Surplus vs shortage",
+  "tAr": "الفائض مقابل العجز",
+  "en": "Surplus: quantity supplied above quantity demanded, so sellers cut prices. Shortage: quantity demanded above quantity supplied, so prices rise.",
+  "ar": "لو السعر عالي، البضاعة بتتكوّم. ولو واطي، الطوابير بتطول. وفي الحالتين السعر بيتعدّل."
+ },
+ {
+  "i": 4,
+  "t": "Elasticity",
+  "tAr": "المرونة",
+  "en": "A numerical measure of how responsive quantity demanded or supplied is to a change in one of its determinants.",
+  "ar": "قانون الطلب بيقولك الكمية هتقل. المرونة بتقولك هتقل بكام."
+ },
+ {
+  "i": 4,
+  "t": "Price elasticity of demand",
+  "tAr": "مرونة الطلب السعرية",
+  "en": "Percentage change in quantity demanded divided by percentage change in price: the price sensitivity of buyers.",
+  "f": "E = %ΔQd ÷ %ΔP",
+  "ar": "رقم 1.5 معناه: لو السعر اتغير 1%، الكمية هتتغير 1.5%."
+ },
+ {
+  "i": 4,
+  "t": "Midpoint method",
+  "tAr": "طريقة نقطة المنتصف",
+  "en": "Computes a percentage change against the average of the start and end values, so the answer is the same in either direction.",
+  "f": "% change = (end − start) ÷ ((end + start) ÷ 2) × 100",
+  "ar": "بنقسم على المتوسط مش على البداية ولا النهاية، عشان النتيجة متتغيرش حسب إنت ماشي في أنهي اتجاه."
+ },
+ {
+  "i": 4,
+  "t": "Dr. Khaled's elasticity shortcut",
+  "tAr": "قانون المرونة المختصر",
+  "en": "The midpoint formula simplified into one line. Keep the order the same top and bottom: Q2 − Q1 with P2 − P1.",
+  "f": "E = (Q2 − Q1) ÷ (P2 − P1) × (P2 + P1) ÷ (Q2 + Q1)",
+  "ar": "اكتبه زي ما الدكتور قال. ولو بدأت بـ Q2 فوق، لازم تبدأ بـ P2 تحت، وإلا الإشارة هتبوظ."
+ },
+ {
+  "i": 4,
+  "t": "The minus sign",
+  "tAr": "الإشارة السالبة",
+  "en": "Price elasticity of demand comes out negative because price and quantity move in opposite directions. Dr. Khaled keeps the sign; the slides drop it.",
+  "ar": "لو الإجابة طلعت موجبة في حساب الدكتور، يبقى فيه غلطة. وبعدين بتبص على الرقم نفسه."
+ },
+ {
+  "i": 4,
+  "t": "Elastic demand",
+  "tAr": "الطلب المرن",
+  "en": "|E| greater than 1: quantity changes by a larger percentage than price. Raising the price lowers total revenue.",
+  "ar": "زي عمليات التجميل والرحلات: السعر يعلى شوية، الناس تلغي كتير."
+ },
+ {
+  "i": 4,
+  "t": "Inelastic demand",
+  "tAr": "الطلب غير المرن",
+  "en": "|E| less than 1: quantity changes by a smaller percentage than price. Raising the price raises total revenue.",
+  "ar": "زي الإنسولين: المريض هيشتريه حتى لو غلي، لأنه مالوش بديل."
+ },
+ {
+  "i": 4,
+  "t": "Unit elastic demand",
+  "tAr": "مرونة الوحدة",
+  "en": "|E| equal to 1: quantity changes by the same percentage as price; total revenue does not change.",
+  "ar": "اللي كسبته من السعر خسرته من الكمية بالظبط. الإيراد زي ما هو."
+ },
+ {
+  "i": 4,
+  "t": "Determinants of price elasticity",
+  "tAr": "محددات المرونة السعرية",
+  "en": "Close substitutes, necessity vs luxury, how narrowly the good is defined, and the time horizon (more elastic in the long run).",
+  "ar": "بدائل قريبة؟ رفاهية؟ تعريف ضيق؟ مدة طويلة؟ كل إجابة بـ \"أيوة\" بتخلّي الطلب أمرن."
+ },
+ {
+  "i": 4,
+  "t": "Slope rule of thumb",
+  "tAr": "قاعدة الميل",
+  "en": "The flatter the demand curve, the bigger the elasticity; the steeper, the smaller.",
+  "ar": "منحنى نايم يعني الناس حساسة للسعر. منحنى واقف يعني مش فارق معاهم."
+ },
+ {
+  "i": 4,
+  "t": "Total revenue",
+  "tAr": "الإيراد الكلي",
+  "en": "Price times quantity. A price rise raises revenue per unit but lowers units sold; elasticity decides which effect wins.",
+  "f": "TR = P × Q",
+  "ar": "200 × 12 = 2,400. لو رفعت لـ 250 وبعت 8 بس، الإيراد بقى 2,000. يعني الزيادة ضرّتك."
+ },
+ {
+  "i": 4,
+  "t": "Income elasticity of demand",
+  "tAr": "مرونة الطلب الدخلية",
+  "en": "Percentage change in quantity demanded divided by percentage change in income: above 0 for normal goods, below 0 for inferior goods.",
+  "f": "E(income) = %ΔQd ÷ %ΔIncome",
+  "ar": "الفول والطعمية مرونتها الدخلية بالسالب، واللحمة بالموجب."
+ },
+ {
+  "i": 4,
+  "t": "Price elasticity of supply",
+  "tAr": "مرونة العرض السعرية",
+  "en": "Percentage change in quantity supplied divided by percentage change in price: sellers' price sensitivity.",
+  "f": "E(supply) = %ΔQs ÷ %ΔP",
+  "ar": "نفس الفكرة بس من ناحية البيّاع: السعر يعلى 1%، هيعرض أكتر بكام في المية؟"
+ }
+];
+  var QUIZ=[
+ {
+  "i": 1,
+  "s": "Sara's group submits an excellent project report on time, but Sara travels and misses the presentation day. What happens to her grade?",
+  "o": [
+   [
+    "She loses the 25 presentation marks; the 75 report marks can still count",
+    "The presentation is 25 of the 100 marks, and missing it for any reason loses them.",
+    1
+   ],
+   [
+    "She gets the same mark as her group, because the report is shared",
+    "Marks are individual: presentation answers and attendance can make them differ.",
+    0
+   ],
+   [
+    "She can present alone the following week",
+    "Dr. Khaled said the deadline is fixed and he cannot extend it.",
+    0
+   ],
+   [
+    "She loses the whole 100",
+    "The report is 75 of the mark; only the presentation's 25 are tied to attending it.",
+    0
+   ]
+  ],
+  "st": "Step 1: the grade is 75 for the report and 25 for the presentation. Step 2: the presentation marks require being there. Step 3: so Sara can keep the report marks but loses the 25.",
+  "ar": "خلّي يوم البرزنتيشن فاضي من دلوقتي. أي ظرف يومها معناه 25 درجة راحت."
+ },
+ {
+  "i": 1,
+  "s": "Four groups propose projects. Which idea best fits Dr. Khaled's guidance?",
+  "o": [
+   [
+    "A private medical lab, a type of business that already exists in Egypt",
+    "Existing businesses give real data on prices, demand and costs to analyse.",
+    1
+   ],
+   [
+    "A brand-new device that no company makes anywhere",
+    "With no similar business, there is no data to study it with.",
+    0
+   ],
+   [
+    "A hospital chain needing EGP 400 million",
+    "The capital must not exceed EGP 50 million.",
+    0
+   ],
+   [
+    "Any idea, written fully by an AI tool to save time",
+    "An AI-written project gets zero.",
+    0
+   ]
+  ],
+  "st": "Check each idea against the rules: an existing type of business (so data exists), capital within EGP 50 million, and the group's own work. Only the medical lab passes all three.",
+  "ar": "الفكرة الذكية مش الأغرب، الفكرة الذكية اللي تقدر تجيب أرقامها."
+ },
+ {
+  "i": 1,
+  "s": "Your group splits the project so that each member writes one part and does not read the others. Why is this risky?",
+  "o": [
+   [
+    "Dr. Khaled can ask any member about any part, and marks are individual",
+    "Every member must understand how every part and number was reached.",
+    1
+   ],
+   [
+    "Because groups are not allowed to split work",
+    "Splitting work is normal; the risk is that members don't understand the whole.",
+    0
+   ],
+   [
+    "Because the report must be written by one person",
+    "Nothing says one person writes it; the issue is understanding all of it.",
+    0
+   ],
+   [
+    "It is not risky; each member is graded on their own part",
+    "The presentation questions can cover any part for any member.",
+    0
+   ]
+  ],
+  "st": "The presentation is where individual marks are decided, and questions are not limited to your own section. So each member needs to know the whole project.",
+  "ar": "قسّموا الشغل عادي، بس كل واحد لازم يقرا ويفهم شغل الباقيين."
+ },
+ {
+  "i": 2,
+  "s": "A hospital's X-ray machine keeps breaking down. Management compares the yearly repair costs and lost cases with the price and benefits of a new machine. What are they doing?",
+  "o": [
+   [
+    "A cost-benefit analysis, the core of a feasibility study",
+    "Comparing what each option costs with what it returns is exactly a feasibility study.",
+    1
+   ],
+   [
+    "A legal feasibility study",
+    "Legal studies cover company form and contracts, not repair versus replace.",
+    0
+   ],
+   [
+    "A gap analysis",
+    "Gap analysis compares market need with supply; this is a single investment choice.",
+    0
+   ],
+   [
+    "A demand schedule",
+    "A demand schedule lists quantity demanded at each price.",
+    0
+   ]
+  ],
+  "st": "The decision has costs (repairs, downtime, a new machine) and benefits (cases served, reliability). Weighing them is a cost-benefit analysis, which is what a feasibility study is at its core.",
+  "ar": "نفس مثال الدكتور عن المكنة اللي إنتاجيتها قلت: أصلّحها ولا أشتري جديدة؟"
+ },
+ {
+  "i": 2,
+  "s": "Bank deposits pay 20% a year. A proposed clinic project is expected to return 21%. Based on the lecture, what is the most sensible view?",
+  "o": [
+   [
+    "Weak: barely above a risk-free bank return, so not worth the effort and risk",
+    "A project must beat the bank rate by enough to justify its risk and work.",
+    1
+   ],
+   [
+    "Strong: any return above zero means accept",
+    "A project is judged against an alternative, such as the bank rate.",
+    0
+   ],
+   [
+    "Strong: it beats the bank, so it is automatically accepted",
+    "One point above the bank does not pay for the extra risk.",
+    0
+   ],
+   [
+    "The bank rate is irrelevant to a feasibility study",
+    "Dr. Khaled named the bank rate as the benchmark when no similar project exists.",
+    0
+   ]
+  ],
+  "st": "Benchmark = 20%. Project = 21%. The extra 1% must pay for all the risk and effort of running a business. In the lecture, 20% vs 20% was not worth it, while 30% to 35% was.",
+  "ar": "البنك بيدّيك 20% وإنت نايم. مشروع بيدّيك 21% بكل تعبه ومخاطره مش صفقة."
+ },
+ {
+  "i": 2,
+  "s": "The market needs 500,000 units of a medical consumable a year. Local factories produce 200,000 and imports bring in 120,000. What is the gap?",
+  "o": [
+   [
+    "180,000 units",
+    "500,000 − 200,000 − 120,000 = 180,000.",
+    1
+   ],
+   [
+    "300,000 units",
+    "That ignores imports, which already serve part of the need.",
+    0
+   ],
+   [
+    "380,000 units",
+    "That subtracts only imports and forgets local production.",
+    0
+   ],
+   [
+    "820,000 units",
+    "Supply is subtracted from need, not added to it.",
+    0
+   ]
+  ],
+  "st": "Gap = need − local production − imports = 500,000 − 200,000 − 120,000 = 180,000 units.",
+  "ar": "الفجوة هي اللي محدش مغطيه، لا المصانع المحلية ولا الاستيراد."
+ },
+ {
+  "i": 2,
+  "s": "Using the same 180,000-unit gap, the group plans its first year with no long-term sales contract. Roughly how much should it plan to produce, following Dr. Khaled?",
+  "o": [
+   [
+    "About 36,000 to 45,000 units (20% to 25%)",
+    "Start with 20% to 25% of the need to test acceptance; 20% to 25% of 180,000 is 36,000 to 45,000.",
+    1
+   ],
+   [
+    "The full 180,000 units",
+    "Covering the whole gap on day one risks unsold stock if the product is not accepted.",
+    0
+   ],
+   [
+    "500,000 units",
+    "That is the whole market, most of which is already supplied.",
+    0
+   ],
+   [
+    "Nothing until the market is fully studied again",
+    "The study is done; the guidance is to start small, not to wait.",
+    0
+   ]
+  ],
+  "st": "Without a contract guaranteeing sales, enter carefully: 0.20 × 180,000 = 36,000 and 0.25 × 180,000 = 45,000.",
+  "ar": "ابدأ بجزء من الفجوة وشوف السوق هيستقبلك إزاي. لو معاك عقد طويل الأجل، تقدر تنتج أكتر وإنت مطمّن. (لاحظ إن الدكتور قال النسبة من احتياجات السوق، وهنا طبقناها على الفجوة.)"
+ },
+ {
+  "i": 2,
+  "s": "A group studies the market for a new clinic, then the equipment it needs, then the expected profits. Why does the order matter?",
+  "o": [
+   [
+    "The market study feeds the technical study, and both feed the financial study",
+    "The financial numbers depend on sales from the market study and costs from the technical study.",
+    1
+   ],
+   [
+    "The order does not matter; the studies are independent",
+    "Dr. Khaled described them as team work, each one serving the next.",
+    0
+   ],
+   [
+    "The financial study must always come first",
+    "Profit cannot be estimated before knowing sales and costs.",
+    0
+   ],
+   [
+    "The legal study must come first",
+    "The legal part is handled by a lawyer and is not one of the three core studies.",
+    0
+   ]
+  ],
+  "st": "Market study → expected sales. Technical study → what it takes to produce them. Financial study → whether sales cover costs with a good return.",
+  "ar": "لو الدراسة السوقية طلعت غلط، الفنية والمالية هيطلعوا غلط وراها."
+ },
+ {
+  "i": 3,
+  "s": "Pharmaceutical companies in a country sell similar but branded painkillers, each with its own packaging, price and pharmacist support, and new firms can enter. Which market type is this?",
+  "o": [
+   [
+    "Monopolistic competition",
+    "Many sellers, differentiated products, free entry: like the TV example.",
+    1
+   ],
+   [
+    "Perfect competition",
+    "Perfect competition needs identical products; brands make these differentiated.",
+    0
+   ],
+   [
+    "Monopoly",
+    "There are many sellers, not one.",
+    0
+   ],
+   [
+    "Oligopoly",
+    "Oligopoly is a few firms; here there are many and entry is free.",
+    0
+   ]
+  ],
+  "st": "Many sellers + differentiated product + free entry and exit = monopolistic competition. Firms compete on price, quality and service.",
+  "ar": "زي التلفزيونات في مثال الدكتور: نفس السلعة، بس كل ماركة مختلفة."
+ },
+ {
+  "i": 3,
+  "s": "A diagnostic centre raises its scan price, and the number of patients falls. What happened, in the lecture's terms?",
+  "o": [
+   [
+    "A change in quantity demanded: a movement along the same demand curve",
+    "Only the good's own price changed, so we move along the curve.",
+    1
+   ],
+   [
+    "A change in demand: the curve shifted left",
+    "A shift needs a non-price factor such as income or tastes.",
+    0
+   ],
+   [
+    "A change in supply",
+    "Nothing changed on the sellers' costs or numbers.",
+    0
+   ],
+   [
+    "A shortage",
+    "A shortage is quantity demanded above quantity supplied at a price.",
+    0
+   ]
+  ],
+  "st": "Step 1: what changed? The scan's own price. Step 2: own price → change in quantity demanded → movement along the curve.",
+  "ar": "الدكتور ركّز على الفرق ده: السعر بيحرّكك على المنحنى، وأي حاجة تانية بتنقله."
+ },
+ {
+  "i": 3,
+  "s": "After a national health campaign, more people book check-ups at every price. What happens to demand for check-ups?",
+  "o": [
+   [
+    "Demand increases: the curve shifts right",
+    "A change in tastes toward the service raises quantity demanded at each price.",
+    1
+   ],
+   [
+    "Quantity demanded rises along the same curve",
+    "That would need a price cut; prices did not change.",
+    0
+   ],
+   [
+    "Demand shifts left",
+    "Tastes moved toward the service, not away.",
+    0
+   ],
+   [
+    "Supply shifts right",
+    "The campaign changed buyers' behaviour, not the providers' costs.",
+    0
+   ]
+  ],
+  "st": "Price is unchanged, but more is demanded at each price → the whole curve moves right → an increase in demand (tastes).",
+  "ar": "زي مثال الدكتور عن البرتقان: لو العلماء قالوا إنه بيمنع البرد، الطلب كله بيزيد."
+ },
+ {
+  "i": 3,
+  "s": "Incomes rise across the country, and fewer people use a low-cost public clinic as they move to private care. For these patients, the public clinic is…",
+  "o": [
+   [
+    "An inferior good: demand falls as income rises",
+    "When income rises and demand falls, the good is inferior, like foul and taameya.",
+    1
+   ],
+   [
+    "A normal good",
+    "For a normal good demand rises with income.",
+    0
+   ],
+   [
+    "A complement of private care",
+    "Complements are used together; here one replaces the other.",
+    0
+   ],
+   [
+    "A luxury good",
+    "A luxury sees demand rise strongly with income, the opposite of what happened.",
+    0
+   ]
+  ],
+  "st": "Income ↑ and demand ↓ → negative relation with income → inferior good → the demand curve shifts left.",
+  "ar": "نفس مثال الأسرة اللي ورثت وبطّلت فول وطعمية."
+ },
+ {
+  "i": 3,
+  "s": "Using the class table (Qd: 24, 21, 18, 15, 12, 9, 6 and Qs: 0, 5, 10, 15, 20, 25, 30 at prices $0 to $6), what happens if the price is set at $4?",
+  "o": [
+   [
+    "A surplus of 8: Qs 20 against Qd 12",
+    "At $4 sellers offer 20 but buyers want 12, so 8 are left over and the price tends to fall.",
+    1
+   ],
+   [
+    "A shortage of 8",
+    "A shortage happens below equilibrium, when Qd exceeds Qs.",
+    0
+   ],
+   [
+    "Equilibrium",
+    "Equilibrium is at $3, where both are 15.",
+    0
+   ],
+   [
+    "A surplus of 16",
+    "16 is the surplus at $5 (25 − 9).",
+    0
+   ]
+  ],
+  "st": "At $4: Qd = 12, Qs = 20. Qs − Qd = 8 → surplus. Sellers cut prices until $3, where Qd = Qs = 15.",
+  "ar": "أي سعر فوق التوازن بيعمل فائض، وأي سعر تحته بيعمل عجز."
+ },
+ {
+  "i": 3,
+  "s": "The price of a key input for a lab test falls sharply. What happens to the supply of that test?",
+  "o": [
+   [
+    "Supply shifts right: more tests offered at each price",
+    "Lower input prices make production more profitable at every price.",
+    1
+   ],
+   [
+    "Supply shifts left",
+    "That would follow a rise in input prices.",
+    0
+   ],
+   [
+    "Quantity supplied moves along the curve",
+    "A movement along the supply curve needs a change in the test's own price.",
+    0
+   ],
+   [
+    "Demand shifts right",
+    "Input prices affect sellers, not buyers.",
+    0
+   ]
+  ],
+  "st": "Input price ↓ → cost per test ↓ → sellers offer more at each price → supply curve shifts right.",
+  "ar": "زي مثال اللبن اللي رخص، فالكافيه عرض شاي أكتر عند كل سعر."
+ },
+ {
+  "i": 4,
+  "s": "A clinic raises its consultation fee from EGP 200 to EGP 250, and weekly visits fall from 120 to 100. Using Dr. Khaled's formula, what is the price elasticity of demand?",
+  "o": [
+   [
+    "About −0.82: inelastic",
+    "(100 − 120) ÷ (250 − 200) × (450 ÷ 220) = −0.4 × 2.045 = −0.82.",
+    1
+   ],
+   [
+    "About −1.22: elastic",
+    "That inverts the ratio: it is % change in price over % change in quantity.",
+    0
+   ],
+   [
+    "About −0.4",
+    "That is only the first part, (Q2 − Q1) ÷ (P2 − P1); the midpoint part is missing.",
+    0
+   ],
+   [
+    "About +0.82",
+    "With Q2 − Q1 over P2 − P1 the sign must be negative.",
+    0
+   ]
+  ],
+  "st": "Step 1: (Q2 − Q1) ÷ (P2 − P1) = (100 − 120) ÷ (250 − 200) = −20 ÷ 50 = −0.4. Step 2: (P2 + P1) ÷ (Q2 + Q1) = 450 ÷ 220 = 2.045. Step 3: E = −0.4 × 2.045 = −0.82. |E| < 1 → inelastic.",
+  "ar": "الرقم أقل من 1، يعني المرضى مش حساسين قوي للسعر. ولو حسبت الإيراد: 200 × 120 = 24,000، و250 × 100 = 25,000. يعني رفع السعر زوّد الإيراد، وده متوقع مع طلب غير مرن."
+ },
+ {
+  "i": 4,
+  "s": "A student computes an elasticity of +1.6 using Q2 − Q1 on top and P1 − P2 at the bottom. What went wrong?",
+  "o": [
+   [
+    "The order was reversed in only one of the two differences, which flipped the sign",
+    "Use the same order top and bottom: Q2 − Q1 with P2 − P1.",
+    1
+   ],
+   [
+    "Nothing: elasticity is always reported as positive",
+    "Dr. Khaled keeps the sign, and with his formula it must be negative.",
+    0
+   ],
+   [
+    "The midpoint averages were wrong",
+    "The sign problem comes from the differences, not the averages.",
+    0
+   ],
+   [
+    "The good must be inferior",
+    "Income elasticity, not price elasticity, tells inferior goods apart.",
+    0
+   ]
+  ],
+  "st": "Price and quantity move in opposite directions, so a consistent calculation gives a negative number. A positive answer means one difference was taken in the opposite order.",
+  "ar": "الدكتور قالها: لو الإجابة مطلعتش بالسالب، يبقى عملت حاجة غلط."
+ },
+ {
+  "i": 4,
+  "s": "A cosmetic clinic finds that its demand has an elasticity of −2.1. It is thinking of raising prices by 10%. What should it expect?",
+  "o": [
+   [
+    "Visits fall by about 21% and total revenue falls",
+    "Elastic demand: quantity reacts more than price, so revenue drops.",
+    1
+   ],
+   [
+    "Visits fall by about 2.1% and revenue rises",
+    "2.1 means 2.1% per 1% price change, so about 21% for 10%.",
+    0
+   ],
+   [
+    "Visits rise, because elasticity is negative",
+    "The minus sign only shows that price and quantity move in opposite directions.",
+    0
+   ],
+   [
+    "Revenue stays the same",
+    "That would be unit elasticity (|E| = 1).",
+    0
+   ]
+  ],
+  "st": "|E| = 2.1 > 1 → elastic. A 10% price rise → about 2.1 × 10% = 21% fewer visits. Revenue ≈ 1.10 × 0.79 = 0.87 of before, a fall of about 13%.",
+  "ar": "الخدمات اللي فيها رفاهية وبدائل كتير طلبها مرن. رفع السعر فيها بيطفّش الزباين."
+ },
+ {
+  "i": 4,
+  "s": "Which product is most likely to have inelastic demand?",
+  "o": [
+   [
+    "Insulin for diabetic patients",
+    "A necessity with no close substitute: patients keep buying when the price rises.",
+    1
+   ],
+   [
+    "A specific brand of breakfast cereal",
+    "Close substitutes (bread, eggs, cheese, other brands) make demand elastic.",
+    0
+   ],
+   [
+    "A Caribbean cruise",
+    "A luxury: people drop it first when prices rise.",
+    0
+   ],
+   [
+    "\"Coffee\" as a narrowly defined good",
+    "Narrowly defined goods have more substitutes (tea, water, juice).",
+    0
+   ]
+  ],
+  "st": "Check the four determinants: substitutes, necessity vs luxury, how narrowly defined, time horizon. Insulin is a necessity with no substitute → inelastic.",
+  "ar": "وده نفس مثال السلايد: الإنسولين ضرورة، والرحلة رفاهية."
+ },
+ {
+  "i": 4,
+  "s": "In Dr. Khaled's case 3, price rises from 9 to 10 and quantity falls from 100 to 90. What is the elasticity, and what happens to total revenue?",
+  "o": [
+   [
+    "−1.00, unit elastic; revenue stays at 900",
+    "(−10 ÷ 1) × (19 ÷ 190) = −1; 9 × 100 = 900 and 10 × 90 = 900.",
+    1
+   ],
+   [
+    "−0.49, inelastic; revenue rises",
+    "That is case 2 (quantity 95).",
+    0
+   ],
+   [
+    "−2.11, elastic; revenue falls",
+    "That is case 1 (quantity 80).",
+    0
+   ],
+   [
+    "−10, very elastic",
+    "−10 is only (Q2 − Q1) ÷ (P2 − P1) before the midpoint adjustment.",
+    0
+   ]
+  ],
+  "st": "(Q2 − Q1) ÷ (P2 − P1) = −10 ÷ 1 = −10. (P2 + P1) ÷ (Q2 + Q1) = 19 ÷ 190 = 0.1. E = −10 × 0.1 = −1. Revenue: 900 → 900.",
+  "ar": "مرونة الوحدة: اللي كسبته من السعر خسرته من الكمية بالظبط."
+ },
+ {
+  "i": 4,
+  "s": "Incomes in a city rise by 10%, and demand for a budget meal delivery service falls by 5%. What is its income elasticity, and what kind of good is it?",
+  "o": [
+   [
+    "−0.5: an inferior good",
+    "−5% ÷ 10% = −0.5. Negative income elasticity means an inferior good.",
+    1
+   ],
+   [
+    "+0.5: a normal good",
+    "Demand fell as income rose, so the sign is negative.",
+    0
+   ],
+   [
+    "−2: an inferior good",
+    "That divides income change by quantity change; the order is quantity over income.",
+    0
+   ],
+   [
+    "It cannot be computed without prices",
+    "Income elasticity uses income, not price.",
+    0
+   ]
+  ],
+  "st": "Income elasticity = % change in quantity demanded ÷ % change in income = −5% ÷ +10% = −0.5 < 0 → inferior good.",
+  "ar": "لما الناس دخلها زاد طلبت منه أقل، يبقى سلعة دنيا زي الفول والطعمية."
+ }
+];
+  var FORMULAS=[
+ {
+  "i": 2,
+  "t": "Gap analysis",
+  "tAr": "تحليل الفجوة",
+  "f": "Gap = Market need − Local production − Imports",
+  "r": "Class example: 300,000 − 100,000 − 70,000 = 130,000 refrigerators. Start by covering 20% to 25% unless a contract guarantees sales."
+ },
+ {
+  "i": 3,
+  "t": "Market demand",
+  "tAr": "الطلب الكلي",
+  "f": "Market Qd = Σ individual Qd at each price",
+  "r": "Add quantities horizontally, price by price."
+ },
+ {
+  "i": 3,
+  "t": "Surplus and shortage",
+  "tAr": "الفائض والعجز",
+  "f": "Surplus = Qs − Qd (P above equilibrium) · Shortage = Qd − Qs (P below)",
+  "r": "Class table: equilibrium P = $3, Q = 15; surplus of 16 at $5; shortage of 16 at $1."
+ },
+ {
+  "i": 4,
+  "t": "Price elasticity of demand",
+  "tAr": "مرونة الطلب السعرية",
+  "f": "E = %ΔQd ÷ %ΔP",
+  "r": "|E| > 1 elastic, |E| < 1 inelastic, |E| = 1 unit."
+ },
+ {
+  "i": 4,
+  "t": "Midpoint percentage change",
+  "tAr": "نسبة التغير بنقطة المنتصف",
+  "f": "%Δ = (end − start) ÷ ((end + start) ÷ 2) × 100",
+  "r": "Same answer in either direction."
+ },
+ {
+  "i": 4,
+  "t": "Elasticity shortcut",
+  "tAr": "قانون المرونة المختصر",
+  "f": "E = (Q2 − Q1) ÷ (P2 − P1) × (P2 + P1) ÷ (Q2 + Q1)",
+  "r": "Same order top and bottom. With Dr. Khaled the answer must be negative; then read the number."
+ },
+ {
+  "i": 4,
+  "t": "Total revenue",
+  "tAr": "الإيراد الكلي",
+  "f": "TR = P × Q",
+  "r": "Elastic: price ↑ → TR ↓. Inelastic: price ↑ → TR ↑. Unit: no change."
+ },
+ {
+  "i": 4,
+  "t": "Income elasticity of demand",
+  "tAr": "مرونة الطلب الدخلية",
+  "f": "E(income) = %ΔQd ÷ %ΔIncome",
+  "r": "> 0 normal good, < 0 inferior good."
+ },
+ {
+  "i": 4,
+  "t": "Price elasticity of supply",
+  "tAr": "مرونة العرض السعرية",
+  "f": "E(supply) = %ΔQs ÷ %ΔP",
+  "r": "Use the midpoint method."
+ }
+];
+
+  /* ===== Ticker ===== */
+  var tk=FORMULAS.map(function(f){return '<span><b>'+esc(f.t)+'</b>'+esc(f.f)+'</span>';}).join('');
+  $('ticker').innerHTML=tk+tk;
+  (function(){var r=$('ticker');function sp(){var w=r.scrollWidth/2;r.style.animationDuration=Math.max(60,Math.round(w/35))+'s';}sp();window.addEventListener('load',sp);})();
+
+  /* ===== Tabs ===== */
+  var tabs=[].slice.call(document.querySelectorAll('.bar button[role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on?'true':'false');$(t.getAttribute('aria-controls')).hidden=!on;});
+    if(id==='home')refreshStats();
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));window.scrollTo(0,0);});});
+
+  /* Lecture 06 assignment coach and bond lab */
+  (function(){
+    function num(v){return parseFloat(String(v).replace(/[%,\s]/g,'').replace('٫','.').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}));}
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('[data-a6]');if(!b)return;var st=b.closest('.a6s');var act=b.dataset.a6;
+      if(act==='hint'){st.querySelector('.a6hint').hidden=false;return;}
+      if(act==='show'){var so=st.querySelector('.a6sol');so.hidden=!so.hidden;b.textContent=so.hidden?'Show the solution':'Hide the solution';return;}
+      var v=num(st.querySelector('.a6in').value),fb=st.querySelector('.a6fb');
+      if(isNaN(v)){fb.textContent='Type a number first';fb.className='a6fb no';return;}
+      var ok=Math.abs(v-parseFloat(st.dataset.ans))<=parseFloat(st.dataset.tol);
+      fb.textContent=ok?'Correct':'Not yet. Try again or take a hint';fb.className='a6fb '+(ok?'ok':'no');st.classList.toggle('ok',ok);
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('a6in')){e.target.closest('.a6s').querySelector('[data-a6="check"]').click();}});
+    var ids=['p','c','n','f','t'];if(!$('bl-p'))return;
+    function f2(x){return x.toFixed(2)+'%';}
+    function calc(){
+      var g={};ids.forEach(function(k){g[k]=parseFloat($('bl-'+k).value);$('bl-'+k+'-o').textContent=g[k];});
+      var np=g.p-1000*g.f/100,C=1000*g.c/100,y=(C+(1000-np)/g.n)/((1000+np)/2)*100;
+      $('bl-np').textContent=Math.round(np*100)/100;$('bl-y').textContent=f2(y);$('bl-a').textContent=f2(y*(1-g.t/100));
+      var d=y-g.c,m;
+      if(Math.abs(d)<0.005)m='YTM equals the coupon: the company receives exactly what it will repay.';
+      else if(d>0)m='YTM is '+d.toFixed(2)+' points above the '+g.c+'% coupon: the company receives '+Math.round(np)+' but repays 1,000, so the bond costs it more than the coupon.';
+      else m='YTM is '+(-d).toFixed(2)+' points below the '+g.c+'% coupon: the bond sold at a premium, so the company receives more than it repays.';
+      $('bl-msg').textContent=m;
+    }
+    ids.forEach(function(k){$('bl-'+k).addEventListener('input',calc);});calc();
+  })();
+  (function(){var b=$('themebtn');function apply(t){if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');b.textContent=t==='dark'?'☀️ Day':'🌙 Night';}
+    apply(store('mbap-theme')||'light');b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';store('mbap-theme',t);apply(t);});})();
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-go-tab]');if(g){show(g.getAttribute('data-go-tab'));window.scrollTo(0,0);}});
+
+  /* ===== Issues ===== */
+  function openIssue(n){
+    [].forEach.call(document.querySelectorAll('[data-issue-body]'),function(a){a.hidden=+a.dataset.issueBody!==n;});
+    [].forEach.call(document.querySelectorAll('#issue-seg button'),function(b){b.setAttribute('aria-pressed',+b.dataset.issue===n?'true':'false');});
+    show('issues');window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-open-issue]');if(b)openIssue(+b.dataset.openIssue);});
+  [].forEach.call(document.querySelectorAll('#issue-seg button'),function(b){b.addEventListener('click',function(){openIssue(+b.dataset.issue);});});
+  var ic=ISSUES.map(function(s){
+    var nc=CARDS.filter(function(c){return c.i===s.n;}).length, nq=QUIZ.filter(function(q){return q.i===s.n;}).length;
+    return '<div class="issue"><span class="no">'+(s.n<10?'0':'')+s.n+'</span><h3>'+esc(s.title)+'</h3><p class="note">'+esc(s.sub)+'</p><div class="counts"><span>'+nc+' cards</span><span>'+nq+' questions</span></div><button class="btn go" data-open-issue="'+s.n+'">Open lecture</button></div>';
+  }).join('');
+  ic+='<div class="issue soon"><span class="no">'+(ISSUES.length<9?'0':'')+(ISSUES.length+1)+'</span><h3>Next lecture</h3><p class="note">'+esc(NEXT)+'. Published within 48 hours of the lecture.</p></div>';
+  $('issue-cards').innerHTML=ic;
+
+  /* ===== Segments (deck filters) ===== */
+  function segs(el,cb,cur){
+    var opts=[{v:0,l:'Whole course'}].concat(ISSUES.map(function(s){return {v:s.n,l:'Lecture '+(s.n<10?'0':'')+s.n};}));
+    el.innerHTML=opts.map(function(o){return '<button aria-pressed="'+(o.v===cur?'true':'false')+'" data-v="'+o.v+'">'+o.l+'</button>';}).join('');
+    el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});cb(+b.dataset.v);});
+  }
+
+  /* ===== Flashcards ===== */
+  var KK='fsb-known-v1', known=store(KK)||{};
+  var deck=0, order=[], pos=0, flipped=false, fc=$('fc');
+  function pool(){return CARDS.map(function(_,i){return i;}).filter(function(i){return !deck||CARDS[i].i===deck;});}
+  function issueTag(n){return 'Lecture '+(n<10?'0':'')+n;}
+  function render(){
+    var p=pool(), k=p.filter(function(i){return known[CARDS[i].t];}).length;
+    $('fc-known').textContent=k+' of '+p.length+' known';
+    $('fc-bar').style.width=(p.length?k/p.length*100:0)+'%';
+    if(!order.length){fc.classList.remove('known');fc.innerHTML='<div class="side"><p class="front-term">All known</p><p class="hint">Shuffle to bring back the full deck.</p></div>';$('fc-pos').textContent='';return;}
+    var c=CARDS[order[pos]];
+    fc.classList.toggle('known',!!known[c.t]);
+    fc.innerHTML=!flipped
+      ?'<div class="side"><span class="tg">'+issueTag(c.i)+'</span><p class="front-term">'+esc(c.t)+'</p>'+'<p class="front-full">'+esc(c.full||'')+'</p>'+(c.tAr?'<p class="front-ar" lang="ar">'+esc(c.tAr)+'</p>':'')+'<p class="hint">Tap to see the answer</p></div>'
+      :'<div class="side"><span class="tg">'+issueTag(c.i)+'</span><p class="back-term">'+esc(c.t)+(c.full?' · '+esc(c.full):'')+'</p>'+(c.tAr?'<p class="back-ar" lang="ar">'+esc(c.tAr)+'</p>':'')+'<p class="en">'+esc(c.en)+'</p>'+(c.f?'<div class="formula">'+esc(c.f)+'</div>':'')+'<p class="ar" lang="ar">'+esc(c.ar)+'</p></div>';
+    $('fc-pos').textContent=(pos+1)+' / '+order.length;
+    $('fc-mark').textContent=known[c.t]?'Unmark':'Mark as known';
+    $('fc-prev').disabled=pos===0; $('fc-next').disabled=pos===order.length-1;
+  }
+  function reset(){order=pool();pos=0;flipped=false;render();}
+  function flip(){if(!order.length)return;flipped=!flipped;render();}
+  function go(d){var n=pos+d;if(n<0||n>=order.length)return;pos=n;flipped=false;render();}
+  fc.addEventListener('click',function(){if(String(window.getSelection?window.getSelection():'').length)return;flip();});
+  fc.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}});
+  document.addEventListener('keydown',function(e){if($('cards').hidden||(e.target&&e.target.tagName==='BUTTON'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+  $('fc-flip').onclick=flip; $('fc-prev').onclick=function(){go(-1);}; $('fc-next').onclick=function(){go(1);};
+  $('fc-mark').onclick=function(){if(!order.length)return;var c=CARDS[order[pos]];if(known[c.t])delete known[c.t];else known[c.t]=1;store(KK,known);render();};
+  $('fc-shuffle').onclick=function(){order=pool();for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}pos=0;flipped=false;render();};
+  $('fc-review').onclick=function(){order=pool().filter(function(i){return !known[CARDS[i].t];});pos=0;flipped=false;render();};
+  segs($('fc-seg'),function(v){deck=v;reset();},0);
+  reset();
+
+  /* ===== Quiz ===== */
+  var BK='fsb-best-v1', qdeck=0, answered={}, correct=0, list=$('qz-list');
+  function qpool(){return QUIZ.map(function(_,i){return i;}).filter(function(i){return !qdeck||QUIZ[i].i===qdeck;});}
+  function build(){
+    answered={};correct=0;list.innerHTML='';
+    var p=qpool();
+    p.forEach(function(qi,n){
+      var q=QUIZ[qi], el=document.createElement('div');el.className='q';
+      var idx=q.o.map(function(_,i){return i;});
+      for(var k=idx.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[j];idx[j]=t;}
+      var h='<span class="qn">Question '+(n+1)+' of '+p.length+' · '+issueTag(q.i)+'</span><p class="qs">'+esc(q.s)+'</p><div class="opts">';
+      idx.forEach(function(oi){h+='<button class="opt" id="q'+qi+'o'+oi+'" data-q="'+qi+'" data-o="'+oi+'"><span>'+esc(q.o[oi][0])+'</span></button>';});
+      h+='</div><div class="explain" hidden><div class="steps">'+esc(q.st)+'</div><p class="ar" lang="ar">'+esc(q.ar)+'</p></div>';
+      el.innerHTML=h;list.appendChild(el);
+    });
+    update();
+  }
+  function update(){
+    var p=qpool(), n=Object.keys(answered).length;
+    $('qz-score').textContent=correct+' / '+n;
+    $('qz-left').textContent=n===p.length?'All '+p.length+' answered':(p.length-n)+' of '+p.length+' left';
+    if(n===p.length&&qdeck===0){var b=store(BK);if(b===null||correct>b)store(BK,correct);}
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var qi=+b.dataset.q, oi=+b.dataset.o;if(answered[qi]!==undefined)return;
+    answered[qi]=oi;var q=QUIZ[qi];if(q.o[oi][2])correct++;
+    var box=b.closest('.q');
+    [].forEach.call(box.querySelectorAll('.opt'),function(x){
+      var i=+x.dataset.o,o=q.o[i];x.disabled=true;
+      if(o[2]){x.classList.add('right');x.insertAdjacentHTML('afterbegin','<span class="lbl">Correct answer</span>');}
+      else if(i===oi){x.classList.add('wrong');x.insertAdjacentHTML('afterbegin','<span class="lbl">Your answer</span>');}
+      x.insertAdjacentHTML('beforeend','<span class="why">'+esc(o[1])+'</span>');
+    });
+    box.querySelector('.explain').hidden=false;update();
+  });
+  $('qz-reset').onclick=build;
+  segs($('qz-seg'),function(v){qdeck=v;build();},0);
+  build();
+
+  /* ===== Formulas ===== */
+  $('f-grid').innerHTML=FORMULAS.map(function(f){return '<div class="fcard"><div class="top"><h3>'+esc(f.t)+'</h3><span class="iss">'+issueTag(f.i)+'</span></div>'+(f.tAr?'<p class="far" lang="ar">'+esc(f.tAr)+'</p>':'')+'<div class="formula">'+esc(f.f)+'</div><p class="rule">'+esc(f.r)+'</p></div>';}).join('');
+
+  /* ===== Stats ===== */
+  function refreshStats(){
+    $('s-known').textContent=CARDS.filter(function(c){return known[c.t];}).length+' / '+CARDS.length;
+    var b=store(BK);$('s-best').textContent=b===null?'–':b+' / '+QUIZ.length;
+    $('s-issues').textContent=ISSUES.length;
+  }
+  refreshStats();
+
+  var h=(location.hash||'').replace('#','');
+  if(['issues','cards','quiz','formulas'].indexOf(h)>-1)show(h);
+})();
+</script>

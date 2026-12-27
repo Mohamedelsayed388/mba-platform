@@ -1,8 +1,11 @@
 """Build index.html (installable app) from src/hub.html.
 Usage: python3 tools/build.py src/hub.html index.html
+       python3 tools/build.py src/feasibility.html feasibility.html "MBA Platform · Feasibility Studies"
+The optional third argument sets the page title (default: MBA Platform).
 """
 import re,sys
 src,dst=sys.argv[1],sys.argv[2]
+title=sys.argv[3] if len(sys.argv)>3 else 'MBA Platform'
 s=open(src).read()
 s=s.replace('<meta name="claude:viewport-fit-sides" content="cover">\n','')
 s=re.sub(r'<title>.*?</title>\n?','',s,count=1)
@@ -11,7 +14,7 @@ head='''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MBA Platform</title>
+<title>'''+title+'''</title>
 <meta name="description" content="MBA Platform by Mohamed Elsayed: AI-built study companion for Finance for Non-Financial Managers, with lecture issues, bilingual flashcards, a scenario quiz and a formula sheet.">
 <meta name="theme-color" content="#0e2347">
 <meta name="color-scheme" content="only light">
@@ -77,7 +80,8 @@ sheet='''
   sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.hidden=true;});
   /* Anonymous visit and event counts (GoatCounter: no cookies, no personal data) */
   var GCQ=[];
-  function gc(path,title){GCQ.push({path:path,title:title||path,event:true});flush();}
+  var PG=/feasibility/.test(location.pathname)?'feasibility-':'';
+  function gc(path,title){GCQ.push({path:PG+path,title:(PG?'[Feasibility] ':'')+(title||path),event:true});flush();}
   function flush(){ if(window.goatcounter&&window.goatcounter.count){ while(GCQ.length){ try{window.goatcounter.count(GCQ.shift());}catch(e){} } } else { setTimeout(flush,1500); } }
   if(standalone) gc('launch-installed-app','Opened as installed app');
   window.addEventListener('appinstalled',function(){gc('app-installed','App installed');});

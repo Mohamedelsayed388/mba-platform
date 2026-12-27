@@ -349,6 +349,11 @@ footer{background:var(--surface)}
 .labout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .labout div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:4px;min-width:0}
 .labout span{font-size:13px;color:var(--muted)}.labout b{font-size:20px}
+.courses{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.courses a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.courses a[aria-current="page"]{color:var(--mast);background:var(--gold);border-color:var(--gold)}
+.courses .new{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--crimson);color:#fff;border-radius:999px;padding:1px 7px}
+.flag{background:var(--crimson-soft);border-left:4px solid var(--crimson);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6}
 </style>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -384,6 +389,7 @@ body::before{background:var(--mast)}
         <span class="label kicker">Executive MBA · AI study companion · Arab Academy course</span>
       </div>
       <h1>MBA <em>Platform</em></h1>
+      <nav class="courses" aria-label="Courses"><a href="./" aria-current="page">Finance for Non-Financial Managers</a><a href="feasibility.html">Feasibility Studies <span class="new">New</span></a></nav>
       <p class="tag">Now running: <b style="color:var(--on-mast);font-weight:600">Finance for Non-Financial Managers</b>, issued lecture by lecture with a structured summary, flashcards, a scenario quiz and a growing formula sheet.</p>
       <div><a class="ask" href="https://notebook.google.com/notebook/bc0daf56-8425-4185-8a30-b8250d51d2c7" target="_blank" rel="noopener" data-ask="masthead">🤖 <span lang="ar">اسأل مساعد المادة</span></a></div>
       <div><button class="btn brass install" id="install-btn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0l-3.5-3.5M8 10l3.5-3.5M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Install the app</button></div>
@@ -433,6 +439,13 @@ body::before{background:var(--mast)}
       <div class="step"><b>Drill the flashcards</b><p>Terms and formulas in English, with the intuition in Arabic.</p><p class="ar">خمس دقايق في المواصلات أو بين الحالات تكفي.</p></div>
       <div class="step"><b>Apply in the quiz</b><p>Scenario questions with worked solutions and why each option is wrong.</p><p class="ar">الغلط هنا أرخص بكتير من الغلط في الامتحان.</p></div>
     </div>
+  </div>
+
+  <div class="askcard">
+    <span class="label" style="color:var(--gold)">New course · Feasibility Studies</span>
+    <h3>Feasibility Studies and Project Appraisal is now on the platform</h3>
+    <p class="ar">المادة الجديدة مع د. خالد عبد اللاه نزلت على المنصة: أول 4 محاضرات بالشرح والبطاقات والكويز وشيت القوانين، وكمان ملخص لقواعد المشروع ودرجاته.</p>
+    <a class="btn brass" href="feasibility.html" data-gc="open-feasibility-course">Open Feasibility Studies</a>
   </div>
 
   <div class="askcard">
@@ -2947,7 +2960,8 @@ body::before{background:var(--mast)}
   sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.hidden=true;});
   /* Anonymous visit and event counts (GoatCounter: no cookies, no personal data) */
   var GCQ=[];
-  function gc(path,title){GCQ.push({path:path,title:title||path,event:true});flush();}
+  var PG=/feasibility/.test(location.pathname)?'feasibility-':'';
+  function gc(path,title){GCQ.push({path:PG+path,title:(PG?'[Feasibility] ':'')+(title||path),event:true});flush();}
   function flush(){ if(window.goatcounter&&window.goatcounter.count){ while(GCQ.length){ try{window.goatcounter.count(GCQ.shift());}catch(e){} } } else { setTimeout(flush,1500); } }
   if(standalone) gc('launch-installed-app','Opened as installed app');
   window.addEventListener('appinstalled',function(){gc('app-installed','App installed');});

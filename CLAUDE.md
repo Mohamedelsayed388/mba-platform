@@ -1,10 +1,25 @@
 # MBA Platform: maintainer notes
 
-MBA Platform is Mohamed Elsayed's installable study app (PWA) for his Executive MBA cohort, published on GitHub Pages at https://mohamedelsayed388.github.io/mba-platform/. The first course is **Finance for Non-Financial Managers** (lecturer: Dr. Ahmed Amin Hashim, Arab Academy for Management, Banking & Financial Sciences). After every lecture, a new **issue** is added and published within 48 hours.
+MBA Platform is Mohamed Elsayed's installable study app (PWA) for his Executive MBA cohort, published on GitHub Pages at https://mohamedelsayed388.github.io/mba-platform/. After every lecture, a new **issue** is added and published within 48 hours.
+
+## Courses
+
+Each course is its own page in the same app, with the same layout and script; a pill row in the masthead (`nav.courses`) switches between them. Add the new course to that row on **every** course page.
+
+| Course | Lecturer | Source | Built page | Saved-progress keys |
+|---|---|---|---|---|
+| Finance for Non-Financial Managers | Dr. Ahmed Amin Hashim | `src/hub.html` | `index.html` | `afd-known-v1`, `afd-best-v1` |
+| Feasibility Studies and Project Appraisal (Section 410) | Dr. Khaled Abdel Ellah | `src/feasibility.html` | `feasibility.html` | `fsb-known-v1`, `fsb-best-v1` |
+
+- Build each page: `python3 tools/build.py src/hub.html index.html` and `python3 tools/build.py src/feasibility.html feasibility.html "MBA Platform · Feasibility Studies"`.
+- Every built page must be in `CORE` in `sw.js`; the worker caches each page under its own address.
+- The NotebookLM course assistant covers Finance only; the Feasibility page has no assistant button yet.
+- Feasibility sources: Mankiw slides (Ch. 4 Supply & Demand, Ch. 5 Elasticity) plus Mohamed's Zoom My Notes transcripts, which only cover about minutes 5 to 40 of each session; the Academy portal recordings are often incomplete. Where content comes from the slides because the transcript stops, say so in a note.
+- Feasibility grading (Lecture 01/02): project report 75 (English) + presentation 25; groups of three at most; capital up to EGP 50 million; an AI-written project gets zero, so the platform explains and never writes the project.
 
 ## Files
 
-- `src/hub.html` is the **only file to edit by hand**: the page markup, styles, issue articles and the data arrays.
+- `src/hub.html` (Finance) and `src/feasibility.html` (Feasibility) are the **only files to edit by hand**: the page markup, styles, issue articles and the data arrays.
 - `tools/build.py` wraps `src/hub.html` into `index.html`, adding the app metadata, install button and offline worker registration. Run `python3 tools/build.py src/hub.html index.html` after every edit, and never edit `index.html` directly.
 - `sw.js` is the offline cache. **Bump `VERSION`** (for example `mbap-v1` to `mbap-v2`) on every publish so installed phones pick up the new issue.
 - The **Midterm Guide** tab (`#midterm` panel in `src/hub.html`) walks through a full company analysis on Cleopatra Hospitals Group. Its Excel template is `guide/MBA-Midterm-Template.xlsx` (built by a script outside the repo; recalculate after changes). `tools/notebook_sources.mjs` also exports it as `notebook/midterm-guide.html`.

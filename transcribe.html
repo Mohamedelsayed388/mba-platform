@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lecture transcriber · local</title>
+<style>
+body{font:18px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;margin:0;background:#f6f7fb;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px}
+h1{font-size:26px;margin:0 0 6px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.btn{display:inline-block;background:#1d4ed8;color:#fff;border:0;padding:14px 22px;border-radius:12px;font:600 18px system-ui;cursor:pointer}
+.btn[disabled]{background:#94a3b8;cursor:default}
+.btn.alt{background:#047857}
+.bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#1d4ed8;transition:width .3s}
+pre{direction:rtl;white-space:pre-wrap;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;max-height:320px;overflow:auto;font-size:15px}
+.muted{color:#64748b;font-size:15px}
+input[type=text]{font:16px system-ui;padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;box-sizing:border-box;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تفريغ المحاضرات · محلي على جهازك</h1>
+  <p class="muted">Whisper Large-v3-Turbo بيشتغل جوه المتصفح على كارت الشاشة. الصوت ما بيترفعش لأي مكان. أول مرة بس بينزّل الموديل (حوالي 1.5 جيجا)، وبعد كده بيبقى محفوظ. خلّي التاب ده قدامك لحد ما يخلص.</p>
+
+  <div class="card">
+    <b>1. الموديل</b>
+    <div class="bar"><i id="mbar"></i></div>
+    <div id="mstat" class="muted">جاري التحميل…</div>
+  </div>
+
+  <div class="card">
+    <b>2. اختار ملفات الصوت (MP3)</b>
+    <p class="muted">لو المحاضرة على أكتر من ملف، اختارهم كلهم مع بعض (Ctrl + كليك). هيتفرّغوا بالترتيب الأبجدي للاسم.</p>
+    <label class="btn" id="pickl">اختار الملفات<input id="pick" type="file" accept="audio/*,.mp3,.m4a,.wav" multiple hidden></label>
+    <p id="fstat" class="muted"></p>
+    <p class="muted">اسم ملف النتيجة:</p>
+    <input type="text" id="outname" value="Lecture transcript.txt">
+  </div>
+
+  <div class="card">
+    <b>3. التفريغ</b>
+    <div class="bar"><i id="tbar"></i></div>
+    <div id="tstat" class="muted">مستني الملفات…</div>
+    <p><button class="btn alt" id="dl" disabled>نزّل التفريغ TXT</button> <button class="btn" id="clr" style="background:#b91c1c">امسح التقدم المحفوظ</button></p>
+    <pre id="live"></pre>
+  </div>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const LS='mbap-transcribe-v1';
+let saved={}; try{saved=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+let files=null, asr=null;
+const SEG=300*16000; // byte slices of about 5 minutes at 128 kbps
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+function buildText(){
+  const keys=Object.keys(saved).filter(k=>!saved[k].err).sort((a,b)=>{const A=saved[a],B=saved[b];return A.file===B.file?A.startSec-B.startSec:A.file.localeCompare(B.file);});
+  let out='',cur='';
+  for(const k of keys){const s=saved[k]; if(s.file!==cur){cur=s.file; out+='\n===== '+s.file+' =====\n';}
+    if(s.chunks&&s.chunks.length){for(const [t,txt] of s.chunks) out+='['+fmt(s.startSec+(t||0))+'] '+txt.trim()+'\n';} else out+='['+fmt(s.startSec)+'] '+s.text.trim()+'\n';}
+  return out.trim();
+}
+function refresh(){const t=buildText(); $('live').textContent=t.slice(-3000); $('dl').disabled=!t; window.__transcript=t; window.__state={files:files&&files.map(f=>f.name), segments:Object.keys(saved).length, errors:Object.values(saved).filter(s=>s.err).map(s=>s.err)};}
+refresh();
+$('dl').onclick=()=>{const b=new Blob(['\ufeff'+buildText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=$('outname').value||'transcript.txt';a.click();};
+$('clr').onclick=()=>{if(confirm('Clear saved progress?')){saved={};localStorage.removeItem(LS);refresh();}};
+$('pick').onchange=e=>{files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name)); $('fstat').textContent='تم استلام: '+files.map(f=>f.name+' ('+Math.round(f.size/1e6)+' MB)').join(' + ');
+  const base=files[0].name.replace(/\s*part\s*\d+/i,'').replace(/\.[^.]+$/,''); $('outname').value=base+'.txt'; run();};
+let running=false;
+async function run(){
+  if(running||!files||!asr) return; running=true;
+  const total=files.reduce((s,f)=>s+f.size,0); let done=0; const t0=Date.now();
+  for(const f of files){ for(let off=0; off<f.size; off+=SEG){
+    const key=f.name+'@'+off, len=Math.min(SEG,f.size-off);
+    if(saved[key]&&!saved[key].err){done+=len;continue;}
+    $('tstat').textContent='بيفك الصوت: '+f.name+' · '+fmt(off/16000);
+    let audio;
+    try{const buf=await f.slice(off,off+len).arrayBuffer();const ctx=new AudioContext({sampleRate:16000});const ab=await ctx.decodeAudioData(buf);ctx.close();
+      audio=ab.getChannelData(0); if(ab.numberOfChannels>1){const r=ab.getChannelData(1),m=new Float32Array(audio.length);for(let i=0;i<m.length;i++)m[i]=(audio[i]+r[i])/2;audio=m;}
+    }catch(e){saved[key]={err:'decode '+e};done+=len;continue;}
+    $('tstat').textContent='بيفرّغ: '+f.name+' · من '+fmt(off/16000);
+    try{const r=await asr(audio,{language:'arabic',task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:true});
+      saved[key]={file:f.name,startSec:off/16000,text:r.text,chunks:(r.chunks||[]).map(c=>[c.timestamp[0],c.text])};
+    }catch(e){saved[key]={err:'asr '+e};}
+    try{localStorage.setItem(LS,JSON.stringify(saved))}catch(e){}
+    done+=len; const pct=100*done/total, el=(Date.now()-t0)/1000;
+    $('tbar').style.width=pct+'%'; $('tstat').textContent=Math.round(pct)+'% · '+fmt(el)+' مرّ'; refresh();
+  }}
+  $('tbar').style.width='100%'; $('tstat').textContent='✅ انتهى التفريغ. دوس "نزّل التفريغ TXT".'; window.__done=true; refresh(); running=false;
+}
+try{
+  const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1');
+  const prog={};
+  asr=await T.pipeline('automatic-speech-recognition','onnx-community/whisper-large-v3-turbo',{device:'webgpu',dtype:{encoder_model:'fp16',decoder_model_merged:'q4'},
+    progress_callback:p=>{if(p.status==='progress'&&p.total){prog[p.file]=[p.loaded,p.total];let L=0,Tt=0;for(const v of Object.values(prog)){L+=v[0];Tt+=v[1];} $('mbar').style.width=(100*L/Tt)+'%'; $('mstat').textContent='بيحمّل الموديل: '+Math.round(L/1e6)+' / '+Math.round(Tt/1e6)+' MB';}}});
+  $('mbar').style.width='100%'; $('mstat').textContent='✅ الموديل جاهز'; window.__modelReady=true; run();
+}catch(e){$('mstat').textContent='Model error: '+e+' (this needs Chrome or Edge with WebGPU).';}
+</script>
+</body>
+</html>
